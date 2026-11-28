@@ -54,6 +54,13 @@
   text-wrap: balance;
   color: #F3EFE6;
 }
+.blog-intro {
+  margin: -6px 0 28px;
+  max-width: 40rem;
+  color: #B9B4C4;
+  font-size: 18px;
+}
+.blog-intro a { color: #F3EFE6; }
 .blog-top {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
