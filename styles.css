@@ -58,8 +58,9 @@ footer .frame > * { width: 100%; min-width: 0; max-width: 100%; }
   margin-bottom: 14px;
 }
 .paper .eyebrow { color: #8A5A00; }
-.paper .note-line { color: var(--on-paper-muted); }
-.paper .note-line a { color: #6B45B8; }
+.paper .note-line { color: var(--on-paper-muted); margin-top: 22px; }
+.paper .note-line a, .paper .qa a { color: #6B45B8; }
+#private a { color: #F3EFE6; }
 .lede { margin-top: 18px; color: var(--on-ink-muted); font-size: 20px; max-width: 38rem; }
 .paper .lede, .doc .lede { color: var(--on-paper-muted); }
 .vh {
