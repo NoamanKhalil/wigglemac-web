@@ -2,7 +2,7 @@
 
 A workflow clicks the same screen positions, at the speed you recorded. Move a window, and it still aims at the old spot. It does not look at the screen and choose again.
 
-By Noaman · November 9, 2026
+By Noaman Khalil · November 9, 2026
 ## Key points
 
 - A workflow replays fixed screen positions.

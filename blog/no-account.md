@@ -2,7 +2,7 @@
 
 Wiggle does not ask you to make an account, and the app does not ship with analytics. This website does not sign you in. It loads Google Tag Manager.
 
-By Noaman · October 20, 2026
+By Noaman Khalil · October 20, 2026
 ## Key points
 
 - No Wiggle account.

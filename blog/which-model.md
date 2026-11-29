@@ -2,7 +2,7 @@
 
 Wiggle works with Apple Intelligence, a local model through Ollama, or your own Claude or OpenAI key. The first two run on your Mac. A question you send with your own key goes to that provider.
 
-By Noaman · October 24, 2026
+By Noaman Khalil · October 24, 2026
 ## Key points
 
 - Apple Intelligence runs on the Mac, on a Mac that has it.
@@ -16,7 +16,7 @@ Stay on the Mac when the question can be answered there. Apple Intelligence and 
 Wiggle does not rank the three, and it does not publish a speed or a score for them. The difference that matters here is where the question goes.
 
 ## Apple Intelligence
-On a Mac that has Apple Intelligence, Wiggle can use Apple’s on-device model. That model runs on the Mac.
+On a Mac that has Apple Intelligence, Wiggle can use Apple’s on-device model. That model runs on the Mac. The two complement each other. Wiggle and Apple Intelligence (/compare/apple-intelligence/). Claude’s own app is a separate product. Wiggle and Claude Desktop (/compare/claude-desktop/).
 
 ## Ollama
 If you already run a local model through Ollama, Wiggle can use that. The model stays on the machine.

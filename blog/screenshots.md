@@ -2,7 +2,7 @@
 
 Wiggle takes a screenshot when you choose Screenshot, not in the background. On-device models keep that question on the Mac. Your own Claude or OpenAI key sends that question to the provider you chose. Screenshots are not sold.
 
-By Noaman · October 22, 2026
+By Noaman Khalil · October 22, 2026
 ## Key points
 
 - A screenshot is a button you press for one question.
@@ -24,6 +24,8 @@ The preview on this website does not capture your screen at all.
 With Apple Intelligence or Ollama, the model is on your Mac. With your own Claude or OpenAI key, the question you chose to send goes to that provider.
 
 A screenshot is for the question you chose. Wiggle does not keep every screenshot or license it to advertisers.
+
+For the ChatGPT Mac app, OpenAI’s help page says a screenshot attached to a regular chat is uploaded. Does the ChatGPT Mac app send my screen to OpenAI? (/blog/does-chatgpt-mac-send-your-screen/) quotes that page. Wiggle and ChatGPT for Mac (/compare/chatgpt-mac/) compares the two.
 
 ## Questions
 Does Wiggle watch the screen all day? No. A screenshot is a choice you make for one question.

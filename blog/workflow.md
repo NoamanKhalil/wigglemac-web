@@ -2,7 +2,7 @@
 
 Choose Workflow, press Record, and Wiggle saves the clicks, typing, and shortcuts you make. Play that workflow back 1 to 99 times. The file stays on your Mac.
 
-By Noaman · November 2, 2026
+By Noaman Khalil · November 2, 2026
 ## Key points
 
 - Workflow is the fourth choice. The key is W.
@@ -31,6 +31,8 @@ A workflow stays on your Mac, in ~/Library/Application Support/Wiggle/workflows.
 
 ## What it will not do
 A workflow replays fixed screen positions, so windows need to be where they were when you recorded. It does not use AI, read the screen, or adapt to changes. It does not record audio.
+
+To record clicks without writing a macro, see How do I automate repetitive clicks on a Mac without coding? (/blog/automate-repetitive-clicks-mac/). Keyboard Maestro is far more capable when you need conditions. Wiggle and Keyboard Maestro (/compare/keyboard-maestro/).
 
 ## Questions
 What if a workflow goes wrong? Esc pauses between steps. Esc again resumes. A wiggle, or the stop button, stops the run.

@@ -276,3 +276,6 @@
   .feature-card:hover, .grid-card:hover,
   .feature-card:focus-visible, .grid-card:focus-visible { transform: none; }
 }
+
+.compare-home { margin-top: 64px; }
+.compare-home .blog-intro { margin-bottom: 22px; }

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# AI summaries: https://wigglemac.com/llms.txt
+
 Sitemap: https://wigglemac.com/sitemap.xml
