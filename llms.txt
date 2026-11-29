@@ -10,7 +10,7 @@
 - Limits: replays fixed screen positions; Esc cannot be recorded; a run stops if a display is connected/disconnected or the Mac sleeps.
 - Privacy: no account, no analytics in the app.
 - Price: none yet. Early access: email hello@jabble.si. This site takes no payment.
-- Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Notchy (https://www.trynotchy.app).
+- Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Snapnotch (https://snapnotch.app).
 
 ## Guides
 - [What is Wiggle for Mac?](https://wigglemac.com/blog/what-is-wiggle/)
