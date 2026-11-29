@@ -2,7 +2,7 @@
 
 Shake the pointer back and forth five times, quickly, in under a second. Slow moves and drags are ignored. Wiggle then appears at the cursor.
 
-By Noaman · October 26, 2026
+By Noaman Khalil · October 26, 2026
 ## Key points
 
 - Five back-and-forth strokes.
@@ -22,6 +22,8 @@ Wiggle is looking for a shake, not for ordinary mouse movement. The rule is the 
 - Move the pointer back and forth five times.
 - Do it in under a second.
 - A slow drag, or a careful move across a window, does not count.
+
+If the pointer grows, that is macOS, not Wiggle. Why does my Mac cursor get bigger when I shake it? (/blog/cursor-gets-bigger-when-you-shake-it/)
 
 ## What you see
 Your pointer turns into a rainbow arrow, and Wiggle opens at that spot. You are still looking at the same place on screen. Pick Chat, Screenshot, or Voice.

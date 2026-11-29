@@ -5,6 +5,30 @@
 <link>https://wigglemac.com/blog/</link>
 <description>Guides for Wiggle, the early-access Mac assistant that appears when you shake the mouse.</description>
 <item>
+<title>Why does my Mac cursor get bigger when I shake it?</title>
+<link>https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/</link>
+<guid>https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>That’s macOS’s “Shake mouse pointer to locate” setting: shake the mouse and the pointer grows so you can find it.</description>
+</item><item>
+<title>Does the ChatGPT Mac app send my screen to OpenAI?</title>
+<link>https://wigglemac.com/blog/does-chatgpt-mac-send-your-screen/</link>
+<guid>https://wigglemac.com/blog/does-chatgpt-mac-send-your-screen/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>When you attach a screenshot to a regular chat in the ChatGPT Mac app, ChatGPT uploads it.</description>
+</item><item>
+<title>How do I get help when I’m stuck in a Mac app?</title>
+<link>https://wigglemac.com/blog/stuck-in-a-mac-app/</link>
+<guid>https://wigglemac.com/blog/stuck-in-a-mac-app/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>Shake your mouse and Wiggle opens where you are stuck.</description>
+</item><item>
+<title>How do I automate repetitive clicks on a Mac without coding?</title>
+<link>https://wigglemac.com/blog/automate-repetitive-clicks-mac/</link>
+<guid>https://wigglemac.com/blog/automate-repetitive-clicks-mac/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>Record the clicks once and replay them. Wiggle’s Workflow replays them 1 to 99 times at the same spots.</description>
+</item><item>
 <title>A workflow replays the same spots</title>
 <link>https://wigglemac.com/blog/same-spots/</link>
 <guid>https://wigglemac.com/blog/same-spots/</guid>

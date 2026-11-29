@@ -1,0 +1,41 @@
+# Wiggle
+
+> Wiggle is an early-access Mac assistant from Jabble Super Intelligence Inc. Shake your mouse and it appears at the cursor, so you can chat, take a screenshot, or ask out loud about what's on screen, or record and replay clicks and typing. Site: https://wigglemac.com
+
+- Open: move the pointer back and forth five times, quickly, in under a second. Slow moves and drags are ignored.
+- Four modes, picked each time: Chat (C), Screenshot (S), Voice (V), Workflow (W).
+- Models: Apple Intelligence (on Macs that have it, on-device), a local model through Ollama, or your own Claude or OpenAI key (the question goes to that provider).
+- Screenshots are taken only when you choose Screenshot. Voice runs only when you choose it; it is not an always-on microphone.
+- Workflow: records clicks, double-clicks, right-clicks, drags, scrolling, typing and shortcuts in any app; replays 1-99 times at the same spots and speed. It does not use AI or read the screen. Needs Accessibility. Stored in ~/Library/Application Support/Wiggle/workflows.json, never sent. Passwords are never recorded (macOS withholds them).
+- Limits: replays fixed screen positions; Esc cannot be recorded; a run stops if a display is connected/disconnected or the Mac sleeps.
+- Privacy: no account, no analytics in the app.
+- Price: none yet. Early access: email hello@jabble.si. This site takes no payment.
+- Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Notchy (https://www.trynotchy.app).
+
+## Guides
+- [What is Wiggle for Mac?](https://wigglemac.com/blog/what-is-wiggle/)
+- [How to open Wiggle by shaking the mouse](https://wigglemac.com/blog/shake-to-open/)
+- [Chat, screenshot, or voice](https://wigglemac.com/blog/chat-screenshot-or-voice/)
+- [Apple Intelligence, Ollama, or your own key](https://wigglemac.com/blog/which-model/)
+- [What happens when you use your own Claude or OpenAI key](https://wigglemac.com/blog/your-own-key/)
+- [Does a Wiggle screenshot leave your Mac?](https://wigglemac.com/blog/screenshots/)
+- [Does Wiggle listen all the time?](https://wigglemac.com/blog/voice/)
+- [Wiggle does not ask you to make an account](https://wigglemac.com/blog/no-account/)
+- [Record a workflow and play it back](https://wigglemac.com/blog/workflow/)
+- [A workflow replays the same spots](https://wigglemac.com/blog/same-spots/)
+- [Early access, no price yet](https://wigglemac.com/blog/early-access/)
+- [Why does my Mac cursor get bigger when I shake it?](https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/)
+- [Does the ChatGPT Mac app send my screen to OpenAI?](https://wigglemac.com/blog/does-chatgpt-mac-send-your-screen/)
+- [How do I get help when I'm stuck in a Mac app?](https://wigglemac.com/blog/stuck-in-a-mac-app/)
+- [How do I automate repetitive clicks on a Mac without coding?](https://wigglemac.com/blog/automate-repetitive-clicks-mac/)
+
+## Comparisons
+Prices checked 2026-11-29. Each page names where the other product is the better fit.
+- [Wiggle and ChatGPT for Mac](https://wigglemac.com/compare/chatgpt-mac/)
+- [Wiggle and Claude Desktop](https://wigglemac.com/compare/claude-desktop/)
+- [Wiggle and Apple Intelligence](https://wigglemac.com/compare/apple-intelligence/)
+- [Wiggle and Raycast](https://wigglemac.com/compare/raycast-ai/)
+- [Wiggle and Keyboard Maestro](https://wigglemac.com/compare/keyboard-maestro/)
+
+## Optional
+- [Privacy](https://wigglemac.com/privacy.html) · [Terms](https://wigglemac.com/terms.html) · [License](https://wigglemac.com/license.html) · [Refunds](https://wigglemac.com/refunds.html) · [Your data](https://wigglemac.com/your-data.html)

@@ -2,7 +2,7 @@
 
 Wiggle is an early-access Mac app. Shake the mouse and it appears at the cursor, so you can chat, take a screenshot, or ask out loud about what is on screen.
 
-By Noaman · October 27, 2026
+By Noaman Khalil · October 27, 2026
 ## Key points
 
 - Wiggle is a Mac app in early access, made by Jabble.
@@ -12,7 +12,7 @@ By Noaman · October 27, 2026
 - This website is the explanation. The buttons here are a preview, not the app.
 
 ## A normal question
-You are in the middle of something. The pointer is already on the thing you do not understand. Shaking opens Wiggle there, instead of sending you to a chat window in another app.
+You are in the middle of something. The pointer is already on the thing you do not understand. Shaking opens Wiggle there, instead of sending you to a chat window in another app. How do I get help when I’m stuck in a Mac app? (/blog/stuck-in-a-mac-app/)
 
 The rest of the guide set is the detail: how the shake works (/blog/shake-to-open/), the three ways to ask (/blog/chat-screenshot-or-voice/), and which model answers (/blog/which-model/).
 

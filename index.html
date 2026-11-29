@@ -20,6 +20,129 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Jabble Super Intelligence Inc.",
+      "url": "https://jabble.si/"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Wiggle",
+      "url": "https://wigglemac.com/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Jabble Super Intelligence Inc.",
+        "url": "https://jabble.si/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Wiggle",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS",
+      "url": "https://wigglemac.com/",
+      "description": "Wiggle is an early-access Mac app. Shake your mouse and it appears at the cursor to chat, screenshot, ask out loud, or replay clicks and typing.",
+      "featureList": [
+        "Chat",
+        "Screenshot",
+        "Voice",
+        "Workflow",
+        "No account. No analytics."
+      ],
+      "releaseNotes": "Early access"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Shake to open",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Move the pointer back and forth five times, quickly, in under a second. A slow drag does not count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Four choices",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chat, Screenshot, Voice, and Workflow. You pick one each time Wiggle opens. The keys are C, S, V, and W."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple Intelligence, a local model through Ollama, or your own Claude or OpenAI key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Screenshots",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A screenshot happens when you choose Screenshot. The website preview does not capture your screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Voice",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voice runs when you choose it. It is not an always-on microphone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "No account",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no Wiggle account and no analytics in the product we describe. Email hello@jabble.si if you want early access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Early access",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiggle is in early access for Mac. Workflow is part of that same app. There is no price on this site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What permissions does it ask for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Workflow needs Accessibility. macOS asks for it the first time you record or run a workflow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a workflow goes wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Esc pauses between steps. Esc again resumes. A wiggle, or the stop button, stops the run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A workflow replays fixed screen positions, so windows need to be where they were when you recorded. It does not use AI, read the screen, or adapt to changes. Esc cannot be recorded as a step."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -227,6 +350,7 @@
           <p>A workflow replays fixed screen positions, so windows need to be where they were when you recorded. It does not use AI, read the screen, or adapt to changes. Esc cannot be recorded as a step. <a href="/blog/same-spots/">A workflow replays the same spots</a>.</p>
         </article>
       </div>
+      <p class="note-line">Comparisons, with prices checked 2026-11-29: <a href="/compare/chatgpt-mac/">ChatGPT for Mac</a>, <a href="/compare/claude-desktop/">Claude Desktop</a>, <a href="/compare/apple-intelligence/">Apple Intelligence</a>, <a href="/compare/raycast-ai/">Raycast</a>, and <a href="/compare/keyboard-maestro/">Keyboard Maestro</a>.</p>
     </div>
   </section>
 
@@ -285,7 +409,7 @@
         <h2>Guides</h2>
         <ul><li><a href="/blog/what-is-wiggle/">What is Wiggle</a></li><li><a href="/blog/shake-to-open/">Shake to open</a></li><li><a href="/blog/chat-screenshot-or-voice/">Three ways to ask</a></li><li><a href="/blog/which-model/">Which model</a></li><li><a href="/blog/screenshots/">Screenshots</a></li><li><a href="/blog/voice/">Does it listen?</a></li><li><a href="/blog/no-account/">No account</a></li></ul>
         <button type="button" class="more" aria-expanded="false" aria-controls="more-guides">More</button>
-        <ul id="more-guides" class="foot-more-rest" hidden><li><a href="/blog/same-spots/">Same spots</a></li><li><a href="/blog/workflow/">Workflow</a></li><li><a href="/blog/your-own-key/">Your own key</a></li><li><a href="/blog/early-access/">Early access</a></li></ul>
+        <ul id="more-guides" class="foot-more-rest" hidden><li><a href="/blog/same-spots/">Same spots</a></li><li><a href="/blog/workflow/">Workflow</a></li><li><a href="/blog/your-own-key/">Your own key</a></li><li><a href="/blog/early-access/">Early access</a></li><li><a href="/blog/cursor-gets-bigger-when-you-shake-it/">Bigger cursor</a></li><li><a href="/blog/does-chatgpt-mac-send-your-screen/">ChatGPT screen</a></li><li><a href="/blog/stuck-in-a-mac-app/">Stuck in an app</a></li><li><a href="/blog/automate-repetitive-clicks-mac/">Repetitive clicks</a></li></ul>
       </div>
       <div>
         <h2>Support</h2>
@@ -302,7 +426,7 @@
       <div>
         <h2>More apps</h2>
         <ul>
-          <li><a href="https://trybondi.app/" target="_blank" rel="noopener">Bondi for Mac<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><a href="https://trybondi.app/" target="_blank" rel="noopener">Bondi for Mac<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.trynotchy.app/" target="_blank" rel="noopener">Notchy<span class="vh"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
     </div>
