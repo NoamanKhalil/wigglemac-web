@@ -5,6 +5,13 @@
 <link>https://wigglemac.com/blog/</link>
 <description>Guides for Wiggle, the early-access Mac assistant that appears when you shake the mouse.</description>
 <item>
+<title>An Ollama App for Mac That Answers at Your Cursor</title>
+<link>https://wigglemac.com/blog/ollama-mac-app/</link>
+<guid>https://wigglemac.com/blog/ollama-mac-app/</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+<description>Wiggle is an Ollama Mac app that talks to a local model and answers at your cursor. You run Ollama. Wiggle connects to it.</description>
+</item>
+<item>
 <title>Why does my Mac cursor get bigger when I shake it?</title>
 <link>https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/</link>
 <guid>https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/</guid>
