@@ -24,7 +24,7 @@
 - [Record a workflow and play it back](https://wigglemac.com/blog/workflow/)
 - [A workflow replays the same spots](https://wigglemac.com/blog/same-spots/)
 - [Early access, no price yet](https://wigglemac.com/blog/early-access/)
-- [Why does my Mac cursor get bigger when I shake it?](https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/)
+- [Why Does My Mac Cursor Get Bigger When I Shake It?](https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/)
 - [Does the ChatGPT Mac app send my screen to OpenAI?](https://wigglemac.com/blog/does-chatgpt-mac-send-your-screen/)
 - [How do I get help when I'm stuck in a Mac app?](https://wigglemac.com/blog/stuck-in-a-mac-app/)
 - [How do I automate repetitive clicks on a Mac without coding?](https://wigglemac.com/blog/automate-repetitive-clicks-mac/)
