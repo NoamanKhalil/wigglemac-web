@@ -16,7 +16,7 @@
 - [What is Wiggle for Mac?](https://wigglemac.com/blog/what-is-wiggle/)
 - [How to open Wiggle by shaking the mouse](https://wigglemac.com/blog/shake-to-open/)
 - [Chat, screenshot, or voice](https://wigglemac.com/blog/chat-screenshot-or-voice/)
-- [Apple Intelligence, Ollama, or your own key](https://wigglemac.com/blog/which-model/)
+- [Apple Intelligence or ChatGPT on Mac: When Each One Helps](https://wigglemac.com/blog/which-model/)
 - [What happens when you use your own Claude or OpenAI key](https://wigglemac.com/blog/your-own-key/)
 - [Does a Wiggle screenshot leave your Mac?](https://wigglemac.com/blog/screenshots/)
 - [Does Wiggle listen all the time?](https://wigglemac.com/blog/voice/)
