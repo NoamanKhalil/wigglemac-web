@@ -27,7 +27,7 @@
 - [Why Does My Mac Cursor Get Bigger When I Shake It?](https://wigglemac.com/blog/cursor-gets-bigger-when-you-shake-it/)
 - [Does the ChatGPT Mac app send my screen to OpenAI?](https://wigglemac.com/blog/does-chatgpt-mac-send-your-screen/)
 - [How do I get help when I'm stuck in a Mac app?](https://wigglemac.com/blog/stuck-in-a-mac-app/)
-- [How do I automate repetitive clicks on a Mac without coding?](https://wigglemac.com/blog/automate-repetitive-clicks-mac/)
+- [Mac Macro Recorder: Record Clicks and Play Them Back](https://wigglemac.com/blog/automate-repetitive-clicks-mac/)
 - [An Ollama App for Mac That Answers at Your Cursor](https://wigglemac.com/blog/ollama-mac-app/)
 - [AI Assistants for Mac: Cursor-First, Chat Apps, and Launchers](https://wigglemac.com/blog/ai-assistants-for-mac/)
 
