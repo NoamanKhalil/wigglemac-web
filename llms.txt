@@ -30,6 +30,7 @@
 - [Mac Macro Recorder: Record Clicks and Play Them Back](https://wigglemac.com/blog/automate-repetitive-clicks-mac/)
 - [An Ollama App for Mac That Answers at Your Cursor](https://wigglemac.com/blog/ollama-mac-app/)
 - [AI Assistants for Mac: Cursor-First, Chat Apps, and Launchers](https://wigglemac.com/blog/ai-assistants-for-mac/)
+- [A Voice AI Assistant for Mac (Other Than Siri)](https://wigglemac.com/blog/voice-ai-assistant-for-mac/)
 
 ## Comparisons
 Prices checked 2026-11-29. Each page names where the other product is the better fit.
