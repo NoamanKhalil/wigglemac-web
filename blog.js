@@ -24,7 +24,9 @@
       const done = wrap.querySelector("[data-share-done]");
       try {
         await navigator.clipboard.writeText(wrap.dataset.url);
-        done.textContent = "Link copied";
+        done.textContent = "Copied";
+        clearTimeout(button._copyTimer);
+        button._copyTimer = setTimeout(() => { done.textContent = ""; }, 1600);
       } catch (err) {
         done.textContent = "Copy the address from the bar";
       }
