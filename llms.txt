@@ -37,7 +37,7 @@ Prices checked 2026-11-29. Each page names where the other product is the better
 - [Wiggle and ChatGPT for Mac](https://wigglemac.com/compare/chatgpt-mac/)
 - [Wiggle and Claude Desktop](https://wigglemac.com/compare/claude-desktop/)
 - [Wiggle and Apple Intelligence](https://wigglemac.com/compare/apple-intelligence/)
-- [Wiggle and Raycast](https://wigglemac.com/compare/raycast-ai/)
+- [Is Raycast Pro Worth It? A No-Account Alternative](https://wigglemac.com/compare/raycast-ai/)
 - [Wiggle and Keyboard Maestro](https://wigglemac.com/compare/keyboard-maestro/)
 
 ## Optional
