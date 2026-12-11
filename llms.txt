@@ -20,7 +20,7 @@
 - [What happens when you use your own Claude or OpenAI key](https://wigglemac.com/blog/your-own-key/)
 - [Does a Wiggle screenshot leave your Mac?](https://wigglemac.com/blog/screenshots/)
 - [Does Wiggle listen all the time?](https://wigglemac.com/blog/voice/)
-- [Wiggle does not ask you to make an account](https://wigglemac.com/blog/no-account/)
+- [A Private, Offline-Capable AI Assistant for Mac (No Account)](https://wigglemac.com/blog/no-account/)
 - [Record a workflow and play it back](https://wigglemac.com/blog/workflow/)
 - [A workflow replays the same spots](https://wigglemac.com/blog/same-spots/)
 - [Early access, no price yet](https://wigglemac.com/blog/early-access/)
