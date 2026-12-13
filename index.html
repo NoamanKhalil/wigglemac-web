@@ -256,15 +256,67 @@
       <div class="demo-list">
         <figure class="demo-card">
           <figcaption><b>Shake to open.</b> Five quick strokes, then Chat, Screenshot, Voice, or Workflow.</figcaption>
-          <div class="film">
+          <div class="film" data-player-src="/assets/hyperframes-player.global.js">
             <hyperframes-player id="shake-demo" src="/demos/hyperframes/shake/index.html?v=3" controls width="1920" height="1080"></hyperframes-player>
+            <svg class="film-poster" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="poster-spec-shake" x1="0" x2="1">
+                  <stop offset="0" stop-color="#4285F5"/>
+                  <stop offset=".2" stop-color="#946BDB"/>
+                  <stop offset=".4" stop-color="#E36194"/>
+                  <stop offset=".6" stop-color="#ED4D3D"/>
+                  <stop offset=".8" stop-color="#FABD1A"/>
+                  <stop offset="1" stop-color="#38B366"/>
+                </linearGradient>
+              </defs>
+              <rect width="1920" height="1080" fill="#14121A"/>
+              <rect width="1920" height="12" fill="url(#poster-spec-shake)"/>
+              <text x="960" y="118" text-anchor="middle" fill="#F3EFE6" font-family="Space Grotesk, sans-serif" font-size="54" font-weight="700">You are stuck on something already on screen.</text>
+              <rect x="140" y="280" width="1640" height="650" rx="28" fill="#1F1C27" stroke="#2E2A38"/>
+              <text x="212" y="392" fill="#B9B4C4" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="600" letter-spacing="2.2">ON SCREEN</text>
+              <text x="212" y="462" fill="#F3EFE6" font-family="Inter, sans-serif" font-size="42">
+                <tspan x="212" dy="0">The page you were already</tspan>
+                <tspan x="212" dy="57">reading.</tspan>
+              </text>
+              <text x="212" y="590" fill="#8A8696" font-family="Inter, sans-serif" font-size="42">
+                <tspan x="212" dy="0">You do not have to go find a</tspan>
+                <tspan x="212" dy="57">chat window.</tspan>
+              </text>
+              <path transform="translate(920 560) scale(2)" d="M2 2v22l5.2-4.8 3.6 8.3 3.6-1.5-3.5-8.1H18z" fill="#F3EFE6" stroke="#14121A" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
             <button class="film-play" type="button" data-film="shake-demo"><span>Play</span></button>
           </div>
         </figure>
         <figure class="demo-card">
           <figcaption><b>Four ways to ask.</b> Chat, a screenshot you choose, voice, then a workflow you can replay.</figcaption>
-          <div class="film">
+          <div class="film" data-player-src="/assets/remotion-player.js?v=4">
             <div id="remotion-demo"></div>
+            <svg class="film-poster" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="poster-spec-ask" x1="0" x2="1">
+                  <stop offset="0" stop-color="#4285F5"/>
+                  <stop offset=".2" stop-color="#946BDB"/>
+                  <stop offset=".4" stop-color="#E36194"/>
+                  <stop offset=".6" stop-color="#ED4D3D"/>
+                  <stop offset=".8" stop-color="#FABD1A"/>
+                  <stop offset="1" stop-color="#38B366"/>
+                </linearGradient>
+              </defs>
+              <rect width="1920" height="1080" fill="#14121A"/>
+              <rect width="1920" height="12" fill="url(#poster-spec-ask)"/>
+              <rect x="140" y="150" width="1640" height="720" rx="28" fill="#1F1C27" stroke="#2E2A38"/>
+              <text x="212" y="262" fill="#B9B4C4" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="600" letter-spacing="2.2">ON SCREEN</text>
+              <text x="212" y="332" fill="#F3EFE6" font-family="Inter, sans-serif" font-size="42">
+                <tspan x="212" dy="0">The page you were already</tspan>
+                <tspan x="212" dy="57">reading.</tspan>
+              </text>
+              <text x="212" y="460" fill="#8A8696" font-family="Inter, sans-serif" font-size="42">
+                <tspan x="212" dy="0">You do not have to go find a</tspan>
+                <tspan x="212" dy="57">chat window.</tspan>
+              </text>
+              <path transform="translate(920 430) scale(2)" d="M2 2v22l5.2-4.8 3.6 8.3 3.6-1.5-3.5-8.1H18z" fill="#F3EFE6" stroke="#14121A" stroke-width="1.6" stroke-linejoin="round"/>
+              <text x="960" y="990" text-anchor="middle" fill="#F3EFE6" font-family="Space Grotesk, sans-serif" font-size="48" font-weight="700">You are stuck on something already on screen.</text>
+            </svg>
             <button class="film-play" type="button" data-film="remotion-demo"><span>Play</span></button>
           </div>
         </figure>
@@ -554,44 +606,123 @@
 })();
 </script>
 
-<script src="/assets/hyperframes-player.global.js"></script>
-<script src="/assets/remotion-player.js?v=4"></script>
 <script>
-document.querySelectorAll(".film-play").forEach((button) => {
-  button.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const film = button.closest(".film");
-    const id = button.getAttribute("data-film");
-    const player = film && id ? film.querySelector("#" + id) : null;
-    const start = () => {
-      if (!player) return false;
-      if (player.__player && typeof player.__player.play === "function") {
-        player.__player.play();
-        return true;
+(() => {
+  const films = [...document.querySelectorAll(".film[data-player-src]")];
+  const scriptLoads = new Map();
+  const demoLoads = new WeakMap();
+
+  const loadScript = (src) => {
+    const existing = scriptLoads.get(src);
+    if (existing) return existing;
+    const pending = new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = src;
+      el.async = true;
+      el.onload = () => resolve();
+      el.onerror = () => reject(new Error("Could not load " + src));
+      document.body.appendChild(el);
+    });
+    scriptLoads.set(src, pending);
+    return pending;
+  };
+
+  const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+  const whenReady = async (film) => {
+    const player = film.querySelector("hyperframes-player, #remotion-demo");
+    if (!player) return;
+    if (player.id === "remotion-demo") {
+      const start = performance.now();
+      while (!(player.childElementCount > 0 && player.__player) && performance.now() - start < 8000) {
+        await nextFrame();
       }
-      if (typeof player.play === "function") {
-        player.play();
-        return true;
+      await nextFrame();
+      return;
+    }
+    await new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        resolve();
+      };
+      player.addEventListener("painted", finish, { once: true });
+      setTimeout(finish, 8000);
+    });
+    await nextFrame();
+  };
+
+  const loadDemo = (film) => {
+    const existing = demoLoads.get(film);
+    if (existing) return existing;
+    const pending = (async () => {
+      await loadScript(film.getAttribute("data-player-src"));
+      await whenReady(film);
+      film.classList.add("is-ready");
+    })();
+    demoLoads.set(film, pending);
+    return pending;
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        loadDemo(entry.target).catch(() => {});
+      });
+    }, { rootMargin: "200px" });
+    films.forEach((film) => observer.observe(film));
+  }
+
+  const startPlayback = (player) => {
+    if (!player) return false;
+    if (player.__player && typeof player.__player.play === "function") {
+      player.__player.play();
+      return true;
+    }
+    if (typeof player.play === "function") {
+      player.play();
+      return true;
+    }
+    const control = player.querySelector('[aria-label="Play video"]')
+      || (player.shadowRoot && player.shadowRoot.querySelector('[aria-label="Play video"]'));
+    if (control) {
+      control.click();
+      return true;
+    }
+    return false;
+  };
+
+  document.querySelectorAll(".film-play").forEach((button) => {
+    button.addEventListener("click", async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const film = button.closest(".film");
+      if (!film) return;
+      const label = button.querySelector("span");
+      const previous = label ? label.textContent : "Play";
+      if (label) label.textContent = "Loading";
+      button.disabled = true;
+      try {
+        await loadDemo(film);
+      } catch (error) {
+        button.disabled = false;
+        if (label) label.textContent = previous;
+        return;
       }
-      const control = player.querySelector('[aria-label="Play video"]');
-      if (control) {
-        control.click();
-        return true;
-      }
-      return false;
-    };
-    if (!start()) {
+      button.hidden = true;
+      const id = button.getAttribute("data-film");
+      const player = id ? film.querySelector("#" + CSS.escape(id)) : null;
+      if (startPlayback(player)) return;
       let tries = 0;
       const timer = setInterval(() => {
-        if (start() || ++tries > 30) clearInterval(timer);
+        if (startPlayback(player) || ++tries > 80) clearInterval(timer);
       }, 100);
-    }
-    requestAnimationFrame(() => {
-      button.hidden = true;
     });
   });
-});
+})();
 </script>
 </body>
 </html>
