@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# www.wigglemac.com serves this same document root. Send it to the apex
+# in one hop. The path is unchanged, and the query string is kept.
+# wigglemac.com itself is not matched, so this cannot loop.
+# HTTPS forcing, directory slashes and the 404 page stay outside this file.
+RewriteCond %{HTTP_HOST} ^www\.wigglemac\.com$ [NC]
+RewriteRule ^(.*)$ https://wigglemac.com/$1 [R=301,L]
