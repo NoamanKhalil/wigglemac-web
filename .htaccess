@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# www.wigglemac.com serves this same document root. HTTP and HTTPS both match.
+# One hop to the https apex. The path is unchanged, and the query string is kept.
+# wigglemac.com itself is not matched, so this cannot loop.
+RewriteCond %{HTTP_HOST} ^www\.wigglemac\.com$ [NC]
+RewriteRule ^(.*)$ https://wigglemac.com/$1 [R=301,L]
+
+# Apex HTTP to HTTPS. hcdn terminates TLS and may connect here over HTTP with
+# X-Forwarded-Proto: https. Both checks have to miss that request, or the apex
+# redirects to itself.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
