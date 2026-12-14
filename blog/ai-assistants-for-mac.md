@@ -58,6 +58,6 @@ Apple Intelligence and a local model through Ollama can stay on the Mac. A quest
 
 Is there a single best AI assistant for Mac? No. A cursor-first app, a chat app, and a launcher answer different needs. The list under Which kind fits is the split.
 
-Does Wiggle have a price? This site lists no price. Early access is an email to hello@jabble.si. This site takes no payment.
+Does Wiggle have a price? This site lists no price. Early access is the waitlist on this site. There is no download yet. This site takes no payment.
 
 Is the microphone always on? No. Voice runs when you choose Voice. See Does Wiggle listen all the time? (/blog/voice/).

@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">
 {
@@ -57,7 +58,7 @@
           "name": "Does Wiggle have a price?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment."
+            "text": "No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment."
           }
         }
       ]
@@ -97,7 +98,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -135,7 +146,7 @@
 <h2 id="prices">Prices</h2>
 <p><strong>Prices checked 2026-11-29.</strong></p>
 <p><a href="https://www.keyboardmaestro.com/main/" target="_blank" rel="noopener">Keyboard Maestro’s site<span class="vh"> (opens in a new tab)</span></a> says version 11 is a one-time purchase of US$36 plus applicable tax, with no subscription, and that you can use version 11 indefinitely. The same page lists an upgrade for US$25. It says version 11 requires macOS 10.13 or later.</p>
-<p>Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p>Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="km-better">Where Keyboard Maestro is better</h2>
 <p>Choose Keyboard Maestro when the task needs more than a fixed replay. Keyboard Maestro describes hundreds of built-in actions, flow control, conditions, and looping, on command or on a schedule, including text and images. It is far more capable for automation than Wiggle’s workflow.</p>
 <p>Its site says you can automate applications or websites, text or images, simple or complex, on command or scheduled. Wiggle’s workflow does none of the conditional work. It plays the spots you recorded, at the speed you recorded, and then it stops.</p>
@@ -149,17 +160,27 @@
 <li>Models: Apple Intelligence on a Mac that has it, a local model through Ollama, or your own Claude or OpenAI key.</li>
 <li>A screenshot is taken only when you choose Screenshot. Voice runs only when you choose it.</li>
 <li>Workflow records clicks, double-clicks, right-clicks, drags, scrolling, typing, and shortcuts, then replays them 1 to 99 times at the same spots and speed. It does not use AI or read the screen. Esc cannot be recorded. A run stops if a display is connected or disconnected, or the Mac sleeps.</li>
-<li>No price yet. Early access is an email to hello@jabble.si. This site takes no payment.</li>
+<li>No price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</li>
 </ul><p>Keyboard Maestro’s limits are the ones on its own site: version 11, macOS 10.13 or later, and US$36 plus tax for that version when checked on 2026-11-29. This page does not restate a feature Keyboard Maestro did not list that day.</p>
 <h2 id="when-km">When to choose Keyboard Maestro instead</h2>
 <p>Choose Keyboard Maestro when the task needs more than a fixed replay. Keyboard Maestro describes hundreds of built-in actions, flow control, conditions, and looping, on command or on a schedule, including text and images. It is far more capable for automation than Wiggle’s workflow.</p>
 <h2 id="questions">Questions</h2>
 <p><strong>When should I choose Wiggle instead?</strong> Choose Wiggle when you want to record a short run of clicks, drags, scrolling, and typing, and play it 1 to 99 times at the same spots, inside the cursor assistant. Choose it when you do not need conditions, loops, or a schedule.</p>
 <p><strong>What does Keyboard Maestro cost?</strong> Prices checked 2026-11-29. Keyboard Maestro’s site says version 11 is a one-time purchase of US$36 plus applicable tax, with no subscription, and that you can use version 11 indefinitely. An upgrade is listed at US$25. Wiggle has no price yet.</p>
-<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="other">Other comparisons</h2>
 <ul><li><a href="/compare/chatgpt-mac/">Wiggle and ChatGPT for Mac</a></li><li><a href="/compare/claude-desktop/">Wiggle and Claude Desktop</a></li><li><a href="/compare/apple-intelligence/">Wiggle and Apple Intelligence</a></li><li><a href="/compare/raycast-ai/">Wiggle and Raycast</a></li></ul>
-    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
+    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Join the waitlist. There is no download yet.</p><form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form></aside>
   </div>
   <div class="share share-end" data-share data-url="https://wigglemac.com/compare/keyboard-maestro/" data-title="Wiggle and Keyboard Maestro">
   <span class="share-label">Share</span>
@@ -172,7 +193,18 @@
     
   <aside class="end-cta">
     <p><b>Wiggle appears at the cursor.</b> Chat, take a screenshot, or ask out loud. Apple Intelligence, Ollama, or your own key.</p>
-    <p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a> <a class="btn btn-ghost" href="/#how">See how it works</a></p>
+    <form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form>
+    <p><a class="btn btn-ghost" href="/#how">See how it works</a></p>
   </aside>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/workflow/"><span class="card-date">Asking</span><span class="card-title">Record a workflow and play it back</span><span class="card-desc">Workflow records clicks and typing, then replays them 1 to 99 times.</span></a></li><li><a href="/blog/automate-repetitive-clicks-mac/"><span class="card-date">Asking</span><span class="card-title">How do I automate repetitive clicks on a Mac without coding?</span><span class="card-desc">Record the clicks once. Wiggle and Automator both replay the positions you used.</span></a></li></ul></section>
 </article>

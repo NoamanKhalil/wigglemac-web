@@ -9,7 +9,7 @@
 - Workflow: records clicks, double-clicks, right-clicks, drags, scrolling, typing and shortcuts in any app; replays 1-99 times at the same spots and speed. It does not use AI or read the screen. Needs Accessibility. Stored in ~/Library/Application Support/Wiggle/workflows.json, never sent. Passwords are never recorded (macOS withholds them).
 - Limits: replays fixed screen positions; Esc cannot be recorded; a run stops if a display is connected/disconnected or the Mac sleeps.
 - Privacy: no account, no analytics in the app.
-- Price: none yet. Early access: email hello@jabble.si. This site takes no payment.
+- Price: none yet. Early access: the waitlist on this site. There is no download yet. This site takes no payment.
 - Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Snapnotch (https://snapnotch.app).
 
 ## Guides

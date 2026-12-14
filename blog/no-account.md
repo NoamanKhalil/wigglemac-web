@@ -25,7 +25,7 @@ There is no Wiggle profile in front of that choice. The app does not ship with a
 
 ## An AI app for Mac with no subscription
 
-Wiggle is an AI app for Mac with no subscription on this site. There is no checkout, and this site lists no price. Early access is an email to hello@jabble.si (mailto:hello@jabble.si). That email does not start a payment. A license agreement comes before anyone is asked to pay. Until then, there is nothing to charge. See early access, and there is no price yet (/blog/early-access/).
+Wiggle is an AI app for Mac with no subscription on this site. There is no checkout, and this site lists no price. Early access is the waitlist on this site. There is no download yet. That email does not start a payment. A license agreement comes before anyone is asked to pay. Until then, there is nothing to charge. See early access, and there is no price yet (/blog/early-access/).
 
 ## A Mac assistant that works offline
 
@@ -49,7 +49,7 @@ Privacy (/privacy.html) is the short policy. Your data (/your-data.html) says wh
 
 Can a private AI assistant for Mac keep every question on the Mac? No. Apple Intelligence and a local Ollama model can keep the question on the Mac. Using your own cloud Claude or OpenAI key sends that question to the provider.
 
-Is Wiggle an AI app for Mac with no subscription? This site has no subscription, no checkout, and lists no price. Early access is an email to hello@jabble.si (mailto:hello@jabble.si). There is no Wiggle account.
+Is Wiggle an AI app for Mac with no subscription? This site has no subscription, no checkout, and lists no price. Early access is the waitlist on this site. There is no download yet. There is no Wiggle account.
 
 Does a Mac assistant that works offline need a cloud key? No. Apple Intelligence and a local Ollama model can answer without sending the question to Claude or OpenAI. A cloud key cannot.
 

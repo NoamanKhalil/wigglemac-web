@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">
 {
@@ -86,7 +87,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -133,7 +144,17 @@
 <p>Jabble’s promise for Wiggle is that anything the app sends is listed for you to see. A key you never hand over is not sent.</p>
 <h2 id="questions">Questions</h2>
 <p><strong>Can I use Wiggle without a key?</strong> Yes. Apple Intelligence, on a Mac that has it, or a local model through Ollama, does not need your Claude or OpenAI key.</p>
-    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
+    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Join the waitlist. There is no download yet.</p><form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form></aside>
   </div>
   <div class="share share-end" data-share data-url="https://wigglemac.com/blog/your-own-key/" data-title="What happens when you use your own Claude or OpenAI key">
   <span class="share-label">Share</span>
@@ -147,7 +168,18 @@
   <p class="plain-copy">Also as <a href="/blog/your-own-key.md">plain text</a>, for AI assistants and readers.</p>
   <aside class="end-cta">
     <p><b>Wiggle appears at the cursor.</b> Chat, take a screenshot, or ask out loud. Apple Intelligence, Ollama, or your own key.</p>
-    <p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a> <a class="btn btn-ghost" href="/#how">See how it works</a></p>
+    <form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form>
+    <p><a class="btn btn-ghost" href="/#how">See how it works</a></p>
   </aside>
 </article>
 <section class="related related-cards" aria-labelledby="related-title">

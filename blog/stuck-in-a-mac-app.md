@@ -28,7 +28,7 @@ The answer comes from Apple Intelligence on a Mac that has it, a local model thr
 
 ## What this page is not promising
 
-The buttons on this website are a preview. They do not send a message, take a screenshot, or listen. The Mac app is the one that answers. Wiggle is in early access. This site does not take payment and does not list a price. Write to hello@jabble.si if you want the app.
+The buttons on this website are a preview. They do not send a message, take a screenshot, or listen. The Mac app is the one that answers. Wiggle is in early access. This site does not take payment and does not list a price. Join the waitlist if you want the app. There is no download yet.
 
 ## Questions
 

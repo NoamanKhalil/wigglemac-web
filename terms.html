@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 
 </head>
 <body>
@@ -30,7 +31,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -43,7 +54,7 @@
       <h1>Terms</h1>
       
         <p>The home page describes Wiggle, an early-access Mac app from Jabble Super Intelligence Inc. This site lists no price.</p>
-        <p>There is no checkout on this site. Writing to <a href="mailto:hello@jabble.si">hello@jabble.si</a> asks about early access. It does not buy a license.</p>
+        <p>There is no checkout on this site. The waitlist asks for a name and an email so we can write about early access. It does not buy a license. There is no download yet.</p>
         <p>Apple, Mac, macOS and Apple Intelligence are trademarks of Apple Inc. Wiggle isn’t made or endorsed by Apple.</p>
         
       <p><a href="/">Back to Wiggle</a></p>

@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">
 {
@@ -57,7 +58,7 @@
           "name": "Does Wiggle have a price?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment."
+            "text": "No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment."
           }
         }
       ]
@@ -97,7 +98,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -136,7 +147,7 @@
 <p><strong>Prices checked 2026-11-29.</strong></p>
 <p>OpenAI’s help page <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener">What is ChatGPT Plus?<span class="vh"> (opens in a new tab)</span></a> says ChatGPT Plus is $20/month, billed monthly. The same page says Plus does not offer annual billing, and that API usage is billed separately.</p>
 <p>The <a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">ChatGPT pricing page<span class="vh"> (opens in a new tab)</span></a> the same day says the free version of ChatGPT is available to everyone, and that Go, Plus, Business, and Enterprise are priced per user per month. Dollar amounts for Go, Pro, Business, and Enterprise were not in the text of that page when it was checked, so this page does not list them.</p>
-<p>Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p>Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="chatgpt-better">Where ChatGPT is better</h2>
 <p>Choose ChatGPT when you want OpenAI’s chat app, with chats kept in your ChatGPT account, a screenshot tool for an open window, and the same product on the web. Wiggle does not keep a chat history in an account, because it has no account.</p>
 <p>OpenAI’s <a href="https://help.openai.com/en/articles/9268871-data-retention-in-the-chatgpt-macos-app" target="_blank" rel="noopener">data-retention page<span class="vh"> (opens in a new tab)</span></a> says your chats stay in your account until you delete them or a workspace retention policy removes them. It also says that when you attach a file or screenshot to a regular chat, ChatGPT uploads it. The <a href="https://help.openai.com/en/articles/9295245-chatgpt-macos-app-screenshot-tool" target="_blank" rel="noopener">screenshot tool page<span class="vh"> (opens in a new tab)</span></a> says you can take a screenshot of an open window, and that the app needs permission to record the screen and audio.</p>
@@ -150,17 +161,27 @@
 <li>Models: Apple Intelligence on a Mac that has it, a local model through Ollama, or your own Claude or OpenAI key.</li>
 <li>A screenshot is taken only when you choose Screenshot. Voice runs only when you choose it.</li>
 <li>Workflow records clicks, double-clicks, right-clicks, drags, scrolling, typing, and shortcuts, then replays them 1 to 99 times at the same spots and speed. It does not use AI or read the screen. Esc cannot be recorded. A run stops if a display is connected or disconnected, or the Mac sleeps.</li>
-<li>No price yet. Early access is an email to hello@jabble.si. This site takes no payment.</li>
+<li>No price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</li>
 </ul><p>ChatGPT’s limits depend on the plan and on what OpenAI’s pricing page lists that day. This page does not restate message caps, because those figures were not copied from a single stable line on 2026-11-29.</p>
 <h2 id="when-chatgpt">When to choose ChatGPT instead</h2>
 <p>Choose ChatGPT when you want OpenAI’s chat app, with chats kept in your ChatGPT account, a screenshot tool for an open window, and the same product on the web. Wiggle does not keep a chat history in an account, because it has no account.</p>
 <h2 id="questions">Questions</h2>
 <p><strong>When should I choose Wiggle instead?</strong> Choose Wiggle when you want an assistant at the cursor, no Wiggle account, and a choice of Apple Intelligence, a local Ollama model, or your own key. Choose it for a fixed-position replay of clicks only if that limit fits the task.</p>
 <p><strong>What does ChatGPT cost?</strong> Prices checked 2026-11-29. OpenAI’s help page What is ChatGPT Plus says ChatGPT Plus is $20/month, billed monthly, and that Plus has no annual billing. The ChatGPT pricing page the same day says the free version is available to everyone, and that Go, Plus, Business, and Enterprise are priced per user per month. Dollar amounts for Go, Pro, Business, and Enterprise were not in the pricing-page text checked that day, so they are not listed here. Wiggle has no price yet.</p>
-<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="other">Other comparisons</h2>
 <ul><li><a href="/compare/claude-desktop/">Wiggle and Claude Desktop</a></li><li><a href="/compare/apple-intelligence/">Wiggle and Apple Intelligence</a></li><li><a href="/compare/raycast-ai/">Wiggle and Raycast</a></li><li><a href="/compare/keyboard-maestro/">Wiggle and Keyboard Maestro</a></li></ul>
-    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
+    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Join the waitlist. There is no download yet.</p><form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form></aside>
   </div>
   <div class="share share-end" data-share data-url="https://wigglemac.com/compare/chatgpt-mac/" data-title="Wiggle and ChatGPT for Mac">
   <span class="share-label">Share</span>
@@ -173,7 +194,18 @@
     
   <aside class="end-cta">
     <p><b>Wiggle appears at the cursor.</b> Chat, take a screenshot, or ask out loud. Apple Intelligence, Ollama, or your own key.</p>
-    <p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a> <a class="btn btn-ghost" href="/#how">See how it works</a></p>
+    <form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form>
+    <p><a class="btn btn-ghost" href="/#how">See how it works</a></p>
   </aside>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/does-chatgpt-mac-send-your-screen/"><span class="card-date">Privacy</span><span class="card-title">Does the ChatGPT Mac app send my screen to OpenAI?</span><span class="card-desc">When you attach a screenshot to a regular chat, ChatGPT uploads it.</span></a></li><li><a href="/blog/screenshots/"><span class="card-date">Privacy</span><span class="card-title">Does a Wiggle screenshot leave your Mac?</span><span class="card-desc">A screenshot happens when you choose Screenshot.</span></a></li></ul></section>
 </article>
