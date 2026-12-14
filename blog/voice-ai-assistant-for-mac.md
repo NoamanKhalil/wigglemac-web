@@ -44,4 +44,4 @@ Is there a single best AI voice assistant for Mac? This page does not pick one. 
 
 Does Wiggle listen when it is closed? Voice is a mode you choose. It is not described as something that runs while Wiggle is closed. See Does Wiggle listen all the time? (/blog/voice/).
 
-Does Wiggle have a price? This site lists no price. Early access is an email to hello@jabble.si. This site takes no payment.
+Does Wiggle have a price? This site lists no price. Early access is the waitlist on this site. There is no download yet. This site takes no payment.

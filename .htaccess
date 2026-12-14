@@ -12,3 +12,11 @@ RewriteRule ^(.*)$ https://wigglemac.com/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Waitlist. The redirects above use [L], so a www or HTTP request never reaches these.
+RewriteRule ^api/signup/?$ api/signup.php [L]
+
+# Database credentials stay outside the site. The sample names the keys and has no secrets.
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>

@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">
 {
@@ -86,7 +87,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -128,11 +139,21 @@
 <p>Pick Chat to ask in writing. Pick Screenshot when the question needs the screen. Pick Voice to ask out loud. You pick one each time. Nothing is taken until you pick it. <a href="/blog/chat-screenshot-or-voice/">Chat, screenshot, or voice</a> covers the three.</p>
 <p>The answer comes from Apple Intelligence on a Mac that has it, a local model through Ollama, or your own Claude or OpenAI key. <a href="/blog/which-model/">Which model answers</a> says where that question goes.</p>
 <h2 id="limits">What this page is not promising</h2>
-<p>The buttons on this website are a preview. They do not send a message, take a screenshot, or listen. The Mac app is the one that answers. Wiggle is in early access. This site does not take payment and does not list a price. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> if you want the app.</p>
+<p>The buttons on this website are a preview. They do not send a message, take a screenshot, or listen. The Mac app is the one that answers. Wiggle is in early access. This site does not take payment and does not list a price. Join the waitlist if you want the app. There is no download yet.</p>
 <h2 id="questions">Questions</h2>
 <p><strong>Do I have to open a browser?</strong> No. You shake, and Wiggle opens at the cursor, on the same place on screen.</p>
 <p><strong>Does the website answer the app I’m stuck in?</strong> No. The preview on this site does not send a message, take a screenshot, or listen.</p>
-    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
+    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Join the waitlist. There is no download yet.</p><form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form></aside>
   </div>
   <div class="share share-end" data-share data-url="https://wigglemac.com/blog/stuck-in-a-mac-app/" data-title="How do I get help when I’m stuck in a Mac app?">
   <span class="share-label">Share</span>
@@ -145,7 +166,18 @@
     <p class="plain-copy">Also as <a href="/blog/stuck-in-a-mac-app.md">plain text</a>, for AI assistants and readers.</p>
   <aside class="end-cta">
     <p><b>Wiggle appears at the cursor.</b> Chat, take a screenshot, or ask out loud. Apple Intelligence, Ollama, or your own key.</p>
-    <p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a> <a class="btn btn-ghost" href="/#how">See how it works</a></p>
+    <form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form>
+    <p><a class="btn btn-ghost" href="/#how">See how it works</a></p>
   </aside>
 </article>
 <section class="related related-cards" aria-labelledby="related-title">

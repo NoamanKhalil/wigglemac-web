@@ -38,7 +38,7 @@ You pick one each time Wiggle opens. Chat is a written question. Screenshot is a
 
 ## Early access
 
-Wiggle is in early access. There is no Wiggle account and no analytics in the app. This site does not take payment and does not list a price. Write to hello@jabble.si (mailto:hello@jabble.si) if you want the app.
+Wiggle is in early access. There is no Wiggle account and no analytics in the app. This site does not take payment and does not list a price. Join the waitlist if you want the app. There is no download yet.
 
 ## Questions
 
@@ -46,6 +46,6 @@ Does Wiggle install the model? No. You install Ollama and pull the model. Wiggle
 
 Does a local Ollama answer leave the Mac? No. A local model through Ollama stays on the machine. Apple Intelligence, on a Mac that has it, also runs on the Mac. A question you send with your own Claude or OpenAI key goes to that provider.
 
-Do I need an account? No. There is no Wiggle account and no checkout on this site. Early access is an email to hello@jabble.si.
+Do I need an account? No. There is no Wiggle account and no checkout on this site. Early access is the waitlist on this site. There is no download yet.
 
 Where do I enter the Ollama address in Wiggle? This site does not publish those steps. It says to point Wiggle at a local model you already run through Ollama.

@@ -25,7 +25,7 @@ From there you pick one of three ways to ask: Chat, Screenshot, or Voice. The mo
 Wiggle does not ask you to make an account, and this site does not list a price. A screenshot happens when you choose Screenshot. Voice runs when you choose Voice.
 
 ## Early access
-Wiggle is in early access. This site does not take payment, and it does not list a price. Write to hello@jabble.si (mailto:hello@jabble.si) if you want to try the Mac app.
+Wiggle is in early access. This site does not take payment, and it does not list a price. Join the waitlist if you want to try the Mac app. There is no download yet.
 
 ## Questions
 Does Wiggle run in the browser? No. The buttons on this website are a preview. They do not send a message, take a screenshot, or listen. The app is the Mac app.

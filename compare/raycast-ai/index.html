@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/waitlist.js" defer></script>
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">
 {
@@ -49,7 +50,7 @@
           "name": "When should I choose Wiggle instead?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose Wiggle when you want an assistant at the cursor, no Wiggle account, and Apple Intelligence, Ollama, or your own key. Wiggle has no price yet. Early access is an email to hello@jabble.si. Choose Wiggle’s workflow when you want to record a workflow and play it back."
+            "text": "Choose Wiggle when you want an assistant at the cursor, no Wiggle account, and Apple Intelligence, Ollama, or your own key. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. Choose Wiggle’s workflow when you want to record a workflow and play it back."
           }
         },
         {
@@ -65,7 +66,7 @@
           "name": "Does Wiggle have a price?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment."
+            "text": "No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment."
           }
         }
       ]
@@ -105,7 +106,17 @@
       <a href="/#how">How it works</a>
       <a href="/#demos">Demos</a>
       <a href="/blog/">Blog</a>
-      <a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a>
+      <form class="waitlist waitlist-nav" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">No download yet.</p>
+      </form>
     </nav>
   </div>
 </header>
@@ -138,7 +149,7 @@
 <li>Pro fits when you live in Raycast as a launcher and want its AI inside it. If you do not, it is a poor fit.</li>
 <li>Raycast’s pricing page says the launcher, extensions, snippets, and window management stay free, and that Raycast AI is included in paid Pro plans.</li>
 <li>Raycast is the better pick for that launcher. Wiggle is not a launcher and does not offer those tools.</li>
-<li>Wiggle has no account and no price yet. Early access is an email to hello@jabble.si.</li>
+<li>Wiggle has no account and no price yet. Early access is the waitlist on this site. There is no download yet.</li>
 </ul>
 <h2 id="worth-it">Is Raycast Pro worth it?</h2>
 <p>It depends on whether you live in Raycast as a launcher and want its AI inside it. Raycast’s pricing FAQ says it is worth it if you would use AI every day. That answer says Pro adds Raycast AI with monthly AI credits, unlimited clipboard history, Cloud Sync, dictation, the translator, and custom themes. Eligible new accounts can try Pro for free first. If you only want the launcher, extensions, snippets, and window management, the same page says those stay free. Wiggle is not that launcher.</p>
@@ -147,12 +158,12 @@
 <p><strong>Prices checked on 7 December 2026 on raycast.com/pricing.</strong></p>
 <p><a href="https://www.raycast.com/pricing" target="_blank" rel="noopener">Raycast’s pricing page<span class="vh"> (opens in a new tab)</span></a> shows Pro at $10 per month or $96 per year, Plus at $20 per month or $192 per year, and Max at $50 per month or $480 per year. The same page shows per-user team plans at $15, $25, and $65 per user per month, or $144, $240, and $624 per user per year. It lists 500 monthly AI credits on Pro, 3,000 on Plus, and 7,500 on Max, and the same counts per user on the team rows.</p>
 <p>Raycast says Raycast AI is included in paid Pro plans, and that the launcher, extensions, snippets, and window management stay free. Verified students can get 50% off the Pro plan, and the discount applies only to Pro.</p>
-<p>Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p>Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="raycast-better">Where Raycast is better</h2>
 <p>Raycast is the better pick when you want a launcher. Its pricing page says the launcher, extensions, snippets, and window management stay free. Wiggle is not a launcher and does not offer that set of tools.</p>
 <p>Raycast AI, on the paid plans, sits inside that launcher. Wiggle does not include Raycast’s extension directory, clipboard history, or window management.</p>
 <h2 id="wiggle-side">Where Wiggle is different</h2>
-<p>Wiggle is a Raycast AI alternative when you want an assistant at the cursor and no Wiggle account. Shake the mouse, five quick strokes in under a second, and it appears at the cursor. It uses Apple Intelligence, a local model through Ollama, or your own Claude or OpenAI key, and it has no price yet. Early access is an email to hello@jabble.si.</p>
+<p>Wiggle is a Raycast AI alternative when you want an assistant at the cursor and no Wiggle account. Shake the mouse, five quick strokes in under a second, and it appears at the cursor. It uses Apple Intelligence, a local model through Ollama, or your own Claude or OpenAI key, and it has no price yet. Early access is the waitlist on this site. There is no download yet.</p>
 <p>You bring a Claude or OpenAI key only if you want that provider. A question sent with that key goes to the provider. Apple Intelligence and a local model through Ollama can stay on the Mac. There is no Wiggle account in front of them. Workflow records a workflow and plays it back.</p>
 <h2 id="features">Features and limits, in plain text</h2>
 <ul>
@@ -161,18 +172,28 @@
 <li>Models: Apple Intelligence on a Mac that has it, a local model through Ollama, or your own Claude or OpenAI key.</li>
 <li>A screenshot is taken only when you choose Screenshot. Voice runs only when you choose it.</li>
 <li>Workflow records clicks, double-clicks, right-clicks, drags, scrolling, typing, and shortcuts, then replays them 1 to 99 times at the same spots and speed. It does not use AI or read the screen. Esc cannot be recorded. A run stops if a display is connected or disconnected, or the Mac sleeps.</li>
-<li>No price yet. Early access is an email to hello@jabble.si. This site takes no payment.</li>
+<li>No price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</li>
 </ul><p>Raycast says the launcher, extensions, snippets, and window management stay free, and that Raycast AI is included in paid Pro plans. Wiggle’s limit on automation is the fixed replay: same spots, 1 to 99 times, no conditions.</p>
 <h2 id="when-raycast">When to choose Raycast instead</h2>
 <p>Choose Raycast when you already work from the launcher and you want its AI in that same place often enough to pay for Pro. Wiggle does not give you snippets, window management, or the extension directory.</p>
 <h2 id="questions">Questions</h2>
 <p><strong>Is Raycast Pro worth it?</strong> It depends on whether you live in Raycast as a launcher and want its AI inside it. Raycast’s pricing FAQ says it is worth it if you would use AI every day. That answer says Pro adds Raycast AI with monthly AI credits, unlimited clipboard history, Cloud Sync, dictation, the translator, and custom themes. Eligible new accounts can try Pro for free first. If you only want the launcher, extensions, snippets, and window management, the same page says those stay free. Wiggle is not that launcher.</p>
-<p><strong>When should I choose Wiggle instead?</strong> Choose Wiggle when you want an assistant at the cursor, no Wiggle account, and Apple Intelligence, Ollama, or your own key. Wiggle has no price yet. Early access is an email to hello@jabble.si. Choose Wiggle’s workflow when you want to record a workflow and play it back.</p>
+<p><strong>When should I choose Wiggle instead?</strong> Choose Wiggle when you want an assistant at the cursor, no Wiggle account, and Apple Intelligence, Ollama, or your own key. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. Choose Wiggle’s workflow when you want to record a workflow and play it back.</p>
 <p><strong>What does Raycast AI cost?</strong> Prices checked on 7 December 2026 on raycast.com/pricing. Raycast’s pricing page shows Pro at $10 per month or $96 per year, Plus at $20 per month or $192 per year, and Max at $50 per month or $480 per year. The same page shows per-user team plans at $15, $25, and $65 per user per month, or $144, $240, and $624 per user per year. It lists 500 monthly AI credits on Pro, 3,000 on Plus, and 7,500 on Max, and the same counts per user on the team rows. Raycast says Raycast AI is included in paid Pro plans, and that the launcher, extensions, snippets, and window management stay free. Verified students can get 50% off the Pro plan, and the discount applies only to Pro. Wiggle has no price yet.</p>
-<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.</p>
+<p><strong>Does Wiggle have a price?</strong> No. Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.</p>
 <h2 id="other">Other comparisons</h2>
 <ul><li><a href="/compare/chatgpt-mac/">Wiggle and ChatGPT for Mac</a></li><li><a href="/compare/claude-desktop/">Wiggle and Claude Desktop</a></li><li><a href="/compare/apple-intelligence/">Wiggle and Apple Intelligence</a></li><li><a href="/compare/keyboard-maestro/">Wiggle and Keyboard Maestro</a></li></ul>
-    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
+    <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Join the waitlist. There is no download yet.</p><form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form></aside>
   </div>
   <div class="share share-end" data-share data-url="https://wigglemac.com/compare/raycast-ai/" data-title="Is Raycast Pro Worth It? A No-Account Alternative">
   <span class="share-label">Share</span>
@@ -185,7 +206,18 @@
     
   <aside class="end-cta">
     <p><b>Wiggle appears at the cursor.</b> Chat, take a screenshot, or ask out loud. Apple Intelligence, Ollama, or your own key.</p>
-    <p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a> <a class="btn btn-ghost" href="/#how">See how it works</a></p>
+    <form class="waitlist" action="/api/signup.php" method="post" novalidate>
+        <div class="waitlist-fields">
+          <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="product" value="wiggle">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+        <p class="waitlist-fine">We’ll email you about Wiggle early access. There is no download yet. <a href="/privacy.html">Privacy</a></p>
+      </form>
+    <p><a class="btn btn-ghost" href="/#how">See how it works</a></p>
   </aside>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/which-model/"><span class="card-date">Models</span><span class="card-title">Apple Intelligence, Ollama, or your own key</span><span class="card-desc">You choose where the question goes.</span></a></li><li><a href="/compare/keyboard-maestro/"><span class="card-date">Comparison</span><span class="card-title">Wiggle and Keyboard Maestro</span><span class="card-desc">A different comparison: macros versus a fixed replay.</span></a></li></ul></section>
 </article>

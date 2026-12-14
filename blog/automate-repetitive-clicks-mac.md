@@ -36,7 +36,7 @@ Keyboard Maestro is far more capable for automation. Its own site describes flow
 
 Prices checked 2026-12-04. Keyboard Maestro's site listed version 11 at US$36 plus applicable tax, as a one-time purchase with no subscription, and an upgrade at US$25. Wiggle and Keyboard Maestro says when to pick it instead. Wiggle is not that kind of tool. It records a workflow and plays it back.
 
-Wiggle has no price yet. Early access is an email to hello@jabble.si. This site takes no payment.
+Wiggle has no price yet. Early access is the waitlist on this site. There is no download yet. This site takes no payment.
 
 ## Questions
 
