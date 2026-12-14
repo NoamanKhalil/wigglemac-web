@@ -86,11 +86,11 @@
 <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
 <description>Apple Intelligence can stay on the Mac. ChatGPT, used with your own OpenAI key, sends that question to OpenAI.</description>
 </item><item>
-<title>What happens when you use your own Claude or OpenAI key</title>
+<title>A Mac AI App Where You Use Your Own OpenAI or Claude Key</title>
 <link>https://wigglemac.com/blog/your-own-key/</link>
 <guid>https://wigglemac.com/blog/your-own-key/</guid>
 <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-<description>A question you send with your own key goes to Claude or OpenAI. Apple Intelligence and Ollama stay on the Mac.</description>
+<description>Wiggle lets you paste your own OpenAI or Claude API key. You pay the provider directly. There is no Wiggle account. A request made with that key goes to that provider.</description>
 </item><item>
 <title>Does a Wiggle screenshot leave your Mac?</title>
 <link>https://wigglemac.com/blog/screenshots/</link>
