@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build:player": "esbuild src/mount.tsx --bundle --outfile=../../assets/remotion-player.js --format=iife --platform=browser --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\""
+    "build:player": "esbuild src/mount.tsx --bundle --outfile=../../assets/remotion-player.js --format=iife --platform=browser --jsx=automatic --loader:.css=text --define:process.env.NODE_ENV=\\\"production\\\""
   },
   "dependencies": {
     "@remotion/player": "4.0.539",
