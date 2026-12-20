@@ -778,7 +778,7 @@
   var require_react_dom_production = __commonJS({
     "node_modules/react-dom/cjs/react-dom.production.js"(exports) {
       "use strict";
-      var React2 = require_react();
+      var React9 = require_react();
       function formatProdErrorMessage(code) {
         var url = "https://react.dev/errors/" + code;
         if (1 < arguments.length) {
@@ -820,7 +820,7 @@
           implementation
         };
       }
-      var ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      var ReactSharedInternals = React9.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       function getCrossOriginStringAs(as, input) {
         if ("font" === as) return "";
         if ("string" === typeof input)
@@ -962,7 +962,7 @@
     "node_modules/react-dom/cjs/react-dom-client.production.js"(exports) {
       "use strict";
       var Scheduler = require_scheduler();
-      var React2 = require_react();
+      var React9 = require_react();
       var ReactDOM = require_react_dom();
       function formatProdErrorMessage(code) {
         var url = "https://react.dev/errors/" + code;
@@ -1255,7 +1255,7 @@
         return null;
       }
       var isArrayImpl = Array.isArray;
-      var ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      var ReactSharedInternals = React9.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       var sharedNotPendingObject = {
         pending: false,
@@ -14404,7 +14404,7 @@
           0 === i && attemptExplicitHydrationTarget(target);
         }
       };
-      var isomorphicReactPackageVersion$jscomp$inline_2043 = React2.version;
+      var isomorphicReactPackageVersion$jscomp$inline_2043 = React9.version;
       if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
         throw Error(
           formatProdErrorMessage(
@@ -24787,7 +24787,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     sequenceDurationInFrames,
     mediaStartsAt,
     loop,
-    muted: muted2
+    muted
   }) => {
     if (!src) {
       throw new Error("No src passed");
@@ -24809,9 +24809,9 @@ Check that all your Remotion packages are on the same version. If your dependenc
         startMediaFrom,
         src,
         playbackRate,
-        muted: muted2
+        muted
       };
-    }, [duration, displayName, src, startMediaFrom, playbackRate, muted2]);
+    }, [duration, displayName, src, startMediaFrom, playbackRate, muted]);
     return memoizedResult;
   };
   var useMediaInTimelineRegistration = ({
@@ -24826,7 +24826,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     postmountDisplay,
     loopDisplay,
     documentationLink,
-    muted: muted2
+    muted
   }) => {
     const parentSequence = (0, import_react73.useContext)(SequenceContext);
     const timelineTrack = (0, import_react73.useContext)(TimelineTrackContext);
@@ -24848,7 +24848,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       sequenceDurationInFrames: durationInFrames,
       mediaStartsAt,
       loop: false,
-      muted: muted2
+      muted
     });
     const getSequenceForRegistration = (0, import_react73.useCallback)(() => {
       if (!src) {
@@ -24872,7 +24872,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
         parent: parentSequence?.id ?? null,
         displayName: finalDisplayName,
         documentationLink,
-        muted: muted2,
+        muted,
         showInTimeline: true,
         timelineOrder: null,
         startMediaFrom: mediaTrimBefore,
@@ -24906,7 +24906,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       documentationLink,
       finalDisplayName,
       automaticOutlineRef,
-      muted2
+      muted
     ]);
     const registrationEnabled = isStudio || sequenceRegistrationEnabled || typeof window !== "undefined" && window.process?.env?.NODE_ENV === "test";
     const registration = useSequenceRegistration({
@@ -25818,13 +25818,13 @@ Check that all your Remotion packages are on the same version. If your dependenc
     }
   };
   var resolveMediaAudioState = ({
-    muted: muted2,
+    muted,
     playerMuted,
     volume,
     isInsideFreeze,
     audioEnabled
   }) => {
-    const isMutedForTimeline = muted2 || isInsideFreeze;
+    const isMutedForTimeline = muted || isInsideFreeze;
     const isMutedForPlayback = isMutedForTimeline || playerMuted || volume !== null && volume <= 0;
     return {
       isMutedForTimeline,
@@ -25833,14 +25833,14 @@ Check that all your Remotion packages are on the same version. If your dependenc
     };
   };
   var useMediaAudioState = ({
-    muted: muted2,
+    muted,
     volume,
     audioEnabled
   }) => {
     const [playerMuted] = usePlayerMutedState();
     const isInsideFreeze = useIsInsideFreeze();
     return resolveMediaAudioState({
-      muted: muted2,
+      muted,
       playerMuted,
       volume,
       isInsideFreeze,
@@ -25858,7 +25858,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       userPreferredVolume,
       isMutedForPlayback,
       volume,
-      muted: muted2,
+      muted,
       playbackRate,
       preservePitch,
       shouldPreMountAudioTags,
@@ -25982,7 +25982,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
   var AudioForPreviewRefForwardingFunction = (props, ref) => {
     const {
       volume,
-      muted: muted2,
+      muted,
       playbackRate,
       src,
       name,
@@ -26001,7 +26001,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       mediaVolume
     });
     const { isMutedForTimeline, isMutedForPlayback } = useMediaAudioState({
-      muted: muted2 ?? false,
+      muted: muted ?? false,
       volume: userPreferredVolume,
       audioEnabled: true
     });
@@ -29658,7 +29658,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     volume: volumeProp,
     playbackRate,
     src,
-    muted: muted2,
+    muted,
     allowAmplificationDuringRender,
     transparent,
     toneMapped,
@@ -29698,7 +29698,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     warnAboutTooHighVolume(volume);
     const audioEnabled = useAudioEnabled();
     const { shouldUseAudio } = useMediaAudioState({
-      muted: muted2,
+      muted,
       volume,
       audioEnabled
     });
@@ -29924,7 +29924,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       userPreferredVolume,
       isMutedForPlayback,
       volume,
-      muted: muted2,
+      muted,
       playbackRate,
       preservePitch,
       onlyWarnForMediaSeekingError,
@@ -30090,7 +30090,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
   var VideoForPreviewRefForwardingFunction = (props, ref) => {
     const {
       volume,
-      muted: muted2,
+      muted,
       playbackRate,
       src,
       name,
@@ -30110,7 +30110,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       mediaVolume
     });
     const { isMutedForTimeline, isMutedForPlayback } = useMediaAudioState({
-      muted: muted2 ?? false,
+      muted: muted ?? false,
       volume: userPreferredVolume,
       audioEnabled: true
     });
@@ -30265,7 +30265,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     delayRenderRetries,
     delayRenderTimeoutInMilliseconds,
     loopVolumeCurveBehavior,
-    muted: muted2,
+    muted,
     name,
     onAutoPlayError,
     onError,
@@ -30301,7 +30301,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       delayRenderRetries,
       delayRenderTimeoutInMilliseconds,
       loopVolumeCurveBehavior: loopVolumeCurveBehavior ?? "repeat",
-      muted: muted2 ?? false,
+      muted: muted ?? false,
       name,
       onAutoPlayError: onAutoPlayError ?? null,
       onError,
@@ -34892,7 +34892,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     outFrame,
     browserMediaControlsBehavior,
     getCurrentFrame,
-    muted: muted2
+    muted
   }) => {
     const config = Internals.useUnsafeVideoConfig();
     const fps = config?.fps ?? null;
@@ -34909,7 +34909,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
     const isBackgroundedRef = useIsBackgrounded();
     const lastTimeUpdateTimestamp = (0, import_react121.useRef)(0);
     const playbackClockRef = (0, import_react121.useRef)(null);
-    const previousMutedRef = (0, import_react121.useRef)(muted2);
+    const previousMutedRef = (0, import_react121.useRef)(muted);
     const anchoredAudioContextRef = (0, import_react121.useRef)(null);
     useBrowserMediaSession({
       browserMediaControlsBehavior,
@@ -34926,7 +34926,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       if (fps === null) {
         return;
       }
-      if (muted2) {
+      if (muted) {
         return;
       }
       const changed = setGlobalTimeAnchor({
@@ -34940,7 +34940,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       if (changed) {
         sharedAudioContext.audioSyncAnchorEmitter.dispatch("changed");
       }
-    }, [fps, frame, logLevel, playbackRate, sharedAudioContext, muted2]);
+    }, [fps, frame, logLevel, playbackRate, sharedAudioContext, muted]);
     (0, import_react120.useLayoutEffect)(() => {
       const audioContext = sharedAudioContext?.audioContext;
       if (!audioContext) {
@@ -34949,7 +34949,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       if (fps === null) {
         return;
       }
-      if (muted2) {
+      if (muted) {
         return;
       }
       const callback = () => {
@@ -34972,10 +34972,10 @@ Check that all your Remotion packages are on the same version. If your dependenc
       return () => {
         audioContext?.removeEventListener("statechange", callback);
       };
-    }, [fps, getCurrentFrame, logLevel, muted2, playbackRate, sharedAudioContext]);
+    }, [fps, getCurrentFrame, logLevel, muted, playbackRate, sharedAudioContext]);
     (0, import_react121.useEffect)(() => {
       const wasMuted = previousMutedRef.current;
-      previousMutedRef.current = muted2;
+      previousMutedRef.current = muted;
       if (fps === null || durationInFrames === null || compositionId === null) {
         playbackClockRef.current = null;
         return;
@@ -34995,8 +34995,8 @@ Check that all your Remotion packages are on the same version. If your dependenc
         playbackRate
       } : previousClock;
       playbackClockRef.current = clock;
-      if (sharedAudioContext?._experimentalKeepAudioContextAlive && sharedAudioContext.audioContext && !muted2) {
-        const didUnmute = wasMuted && !muted2;
+      if (sharedAudioContext?._experimentalKeepAudioContextAlive && sharedAudioContext.audioContext && !muted) {
+        const didUnmute = wasMuted && !muted;
         const didReplaceAudioContext = anchoredAudioContextRef.current !== sharedAudioContext.audioContext;
         const shouldRescheduleAudio = shouldRestartClock || didUnmute || didReplaceAudioContext;
         const changed = setGlobalTimeAnchor({
@@ -35038,7 +35038,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
           sharedAudioContext?.suspend?.();
           return;
         }
-        if (!muted2 && !audioContextFailed && !isBuffering()) {
+        if (!muted && !audioContextFailed && !isBuffering()) {
           sharedAudioContext?.resume?.();
         }
         const time = performance.now() - clock.startedTime;
@@ -35079,7 +35079,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
           return;
         }
         const getIsResumingAudioContext = audioContextFailed ? null : sharedAudioContext?.getIsResumingAudioContext?.() ?? null;
-        if (getIsResumingAudioContext !== null && !muted2) {
+        if (getIsResumingAudioContext !== null && !muted) {
           getIsResumingAudioContext.then((result) => {
             if (hasBeenStopped) {
               return;
@@ -35096,7 +35096,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
           return;
         }
         if (isBuffering()) {
-          if (!muted2 && !audioContextFailed) {
+          if (!muted && !audioContextFailed) {
             sharedAudioContext?.suspend?.();
           }
           const unsubscribe = subscribeBuffering((state) => {
@@ -35104,7 +35104,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
               return;
             }
             unsubscribe();
-            if (!muted2 && !audioContextFailed && sharedAudioContext?._experimentalKeepAudioContextAlive) {
+            if (!muted && !audioContextFailed && sharedAudioContext?._experimentalKeepAudioContextAlive) {
               sharedAudioContext.resume();
             }
             clock.startedTime = performance.now();
@@ -35157,7 +35157,7 @@ Check that all your Remotion packages are on the same version. If your dependenc
       subscribeBuffering,
       seek2,
       logLevel,
-      muted2
+      muted
     ]);
     (0, import_react121.useEffect)(() => {
       const now = performance.now();
@@ -35585,8 +35585,8 @@ Check that all your Remotion packages are on the same version. If your dependenc
         padding: 0
       };
     }, []);
-    const renderDefaultMuteButton = (0, import_react131.useCallback)(({ muted: muted2, volume }) => {
-      const isMutedOrZero = muted2 || volume === 0;
+    const renderDefaultMuteButton = (0, import_react131.useCallback)(({ muted, volume }) => {
+      const isMutedOrZero = muted || volume === 0;
       return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("button", {
         "aria-label": isMutedOrZero ? "Unmute sound" : "Mute sound",
         title: isMutedOrZero ? "Unmute sound" : "Mute sound",
@@ -37795,160 +37795,1013 @@ Check that all your Remotion packages are on the same version. If your dependenc
   var Thumbnail = forward2(ThumbnailFn);
 
   // src/WiggleAsk.tsx
-  var import_jsx_runtime66 = __toESM(require_jsx_runtime());
-  var FPS = 30;
-  var DURATION = 420;
-  var ink = "#14121A";
-  var paper = "#F3EFE6";
-  var muted = "#B9B4C4";
-  var gold = "#8A5A00";
-  var clamp = (frame, start, end) => interpolate(frame, [start, end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  var choices = [
-    { key: "C", label: "Chat", line: "Ask about whatever is on screen.", at: 150 },
-    { key: "S", label: "Screenshot", line: "You choose the screenshot.", at: 210 },
-    { key: "V", label: "Voice", line: "Ask out loud. It does not stay on.", at: 270 },
-    { key: "W", label: "Workflow", line: "Replay the clicks and typing you saved.", at: 330, ring: true }
-  ];
-  var WiggleAsk = () => {
-    const frame = useCurrentFrame();
-    const shake = frame < 70 || frame > 130 ? 0 : Math.sin((frame - 70) / 8 * Math.PI) * interpolate(frame, [70, 110, 130], [0, 70, 0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp"
-    });
-    const rainbow = clamp(frame, 118, 136);
-    const pop = clamp(frame, 140, 162);
-    const active = [...choices].reverse().find((choice) => frame >= choice.at) ?? null;
-    const caption = frame < 70 ? "You are stuck on something already on screen." : frame < 140 ? "Shake the pointer. Five quick strokes." : frame < 330 ? "Wiggle opens at the cursor." : "Chat, Screenshot, Voice, or Workflow.";
-    return /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(AbsoluteFill, { style: { background: ink, color: paper, fontFamily: "Inter, sans-serif" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-        "div",
-        {
-          style: {
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 12,
-            background: "linear-gradient(90deg,#4285F5,#946BDB,#E36194,#ED4D3D,#FABD1A,#38B366)"
+  var import_react144 = __toESM(require_react());
+
+  // ../ui/wiggle-ui.css
+  var wiggle_ui_default = `/*
+  Wiggle's real interface, redrawn for the demo films.
+  Sizes are the app's points (Sources/Wiggle/UI/PromptPanel.swift, WorkflowControls.swift, CursorGlow.swift);
+  .wg-screen scales them up. Every class starts with "wg-" so the films can share a page with the site.
+*/
+
+.wg-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #14121A;
+  color: #F3EFE6;
+  font-family: Inter, sans-serif;
+}
+.wg-film * { box-sizing: border-box; }
+
+.wg-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  background: linear-gradient(90deg, #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366);
+}
+
+/* A Mac screen, in points, shown at 2\xD7. */
+.wg-screen {
+  position: absolute;
+  left: 120px;
+  top: 52px;
+  width: 840px;
+  height: 420px;
+  transform: scale(2);
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px #2E2A38;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif;
+  color: rgba(0, 0, 0, 0.85);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse at 12% 8%, #F4C9B8 0%, transparent 55%),
+    radial-gradient(ellipse at 88% 92%, #B9CCF2 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 10%, #E7D3F3 0%, transparent 50%),
+    #E6E1EC;
+}
+
+.wg-menubar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 18px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+.wg-menubar b { font-weight: 700; }
+.wg-menubar .wg-sp { flex: 1; }
+.wg-menubar .wg-status { display: flex; align-items: center; gap: 14px; }
+.wg-menubar .wg-i { width: 15px; height: 15px; }
+
+/* A window of some other app. */
+.wg-win {
+  position: absolute;
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 14px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.wg-titlebar {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  background: #F6F6F6;
+}
+.wg-lights { position: absolute; left: 12px; top: 8px; display: flex; gap: 8px; }
+.wg-lights span { width: 12px; height: 12px; border-radius: 50%; }
+.wg-lights span:nth-child(1) { background: #FF5F57; }
+.wg-lights span:nth-child(2) { background: #FEBC2E; }
+.wg-lights span:nth-child(3) { background: #28C840; }
+
+/* Pointer, ring and glow. */
+.wg-pointer { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 30; pointer-events: none; }
+.wg-pointer svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+.wg-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 25; pointer-events: none; }
+.wg-ring > div { position: absolute; border-radius: 50%; }
+.wg-ring .wg-glow {
+  left: -36px; top: -36px; width: 72px; height: 72px;
+  opacity: 0.35;
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 71%);
+  mask: radial-gradient(circle, #000 30%, transparent 71%);
+}
+.wg-ring .wg-band {
+  left: -25.5px; top: -25.5px; width: 51px; height: 51px;
+  -webkit-mask: radial-gradient(circle, transparent 22px, #000 22.5px, #000 25px, transparent 25.5px);
+  mask: radial-gradient(circle, transparent 22px, #000 22.5px, #000 25px, transparent 25.5px);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.wg-ring .wg-glow, .wg-ring .wg-band {
+  background: conic-gradient(from var(--spin, 0deg), #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5);
+}
+
+/* The panel: frosted glass, a tint for contrast, and the multicolor border. */
+.wg-card {
+  position: absolute;
+  width: 344px;
+  border-radius: 12px;
+  background: rgba(244, 244, 244, 0.74);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  transform-origin: 50% 0;
+}
+.wg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: var(--bw, 1px);
+  background: conic-gradient(from calc(90deg + var(--spin, 0deg)), #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--bo, 0.7);
+  pointer-events: none;
+}
+.wg-card.wg-busy { --bw: 1.5px; --bo: 1; }
+
+.wg-secondary { color: rgba(0, 0, 0, 0.5); }
+.wg-divider { height: 0.5px; background: rgba(0, 0, 0, 0.1); }
+.wg-row { display: flex; align-items: center; }
+.wg-row .wg-sp { flex: 1; }
+
+/* Icons: SF Symbols redrawn as masks, so they take the text color. */
+.wg-i {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+.wg-spectrum { background: conic-gradient(from 90deg, #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5); }
+.wg-btn { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.5); flex: none; }
+
+.i-sparkle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5c.9 5.6 3.9 8.6 10.5 10.5-6.6 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.1 13.9 1.5 12 8.1 10.1 11.1 7.1 12 1.5z'/></svg>"); }
+.i-camera { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 8V5.5a3 3 0 0 1 3-3H8M16 2.5h2.5a3 3 0 0 1 3 3V8M21.5 16v2.5a3 3 0 0 1-3 3H16M8 21.5H5.5a3 3 0 0 1-3-3V16'/><rect x='6.5' y='8.5' width='11' height='8' rx='1.8'/><circle cx='12' cy='12.5' r='2.2'/><path d='M10 8.5l.8-1.6h2.4l.8 1.6'/></svg>"); }
+.i-mic { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><rect x='8.8' y='2.5' width='6.4' height='12' rx='3.2'/><path d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M9 21.5h6'/></svg>"); }
+.i-list { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><rect x='2.5' y='4' width='19' height='16' rx='3'/><path d='M10.5 9h7M10.5 12h7M10.5 15h7'/><circle cx='7' cy='9' r='.6' fill='black'/><circle cx='7' cy='12' r='.6' fill='black'/><circle cx='7' cy='15' r='.6' fill='black'/></svg>"); }
+.i-updown { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/></svg>"); }
+.i-pin { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 2.5h7M10 2.5v6.5l-3.5 4.5h11L14 9V2.5M12 13.5v8'/></svg>"); }
+.i-compose { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M11 3.5H6a2.5 2.5 0 0 0-2.5 2.5v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5v-5'/><path d='M17.5 3l3.5 3.5-8.5 8.5-4.5 1 1-4.5z'/></svg>"); }
+.i-doc { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><rect x='8' y='7' width='12.5' height='14.5' rx='2.2'/><path d='M16 7V5a2.2 2.2 0 0 0-2.2-2.2H5.7A2.2 2.2 0 0 0 3.5 5v11a2.2 2.2 0 0 0 2.2 2.2H8'/></svg>"); }
+.i-xfill { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8' stroke='black' stroke-width='2.2' stroke-linecap='round'/></mask><circle cx='12' cy='12' r='10' mask='url(%23m)'/></svg>"); }
+.i-save { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 8.5H6.5A2.5 2.5 0 0 0 4 11v8a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19v-8a2.5 2.5 0 0 0-2.5-2.5H16M12 2.5v12M8.5 11l3.5 3.5 3.5-3.5'/></svg>"); }
+.i-stopfill { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><rect x='8.5' y='8.5' width='7' height='7' rx='1.2' fill='black'/></mask><circle cx='12' cy='12' r='10' mask='url(%23m)'/></svg>"); }
+.i-play { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 4.8v14.4c0 .9 1 1.4 1.7.9l11-7.2c.7-.4.7-1.4 0-1.8l-11-7.2C8 3.4 7 3.9 7 4.8z'/></svg>"); }
+.i-pause { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5.5' y='4' width='4.5' height='16' rx='1.2'/><rect x='14' y='4' width='4.5' height='16' rx='1.2'/></svg>"); }
+.i-stop { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='5' width='14' height='14' rx='2.5'/></svg>"); }
+.i-playcircle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M10 7.8v8.4l6.6-4.2z' fill='black'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-record { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><circle cx='12' cy='12' r='6.6' fill='none' stroke='black' stroke-width='1.6'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-checkcircle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M7.3 12.4l3.2 3.2 6.2-6.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-back { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M15 4.5L7.5 12l7.5 7.5'/></svg>"); }
+.i-pencil { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3.5l4.5 4.5L8.5 20 3.5 21l1-5z'/></svg>"); }
+.i-bubble { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 3.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11l-5 4v-4H4.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z'/><path d='M7 8.5h10M7 12.5h6.5'/></svg>"); }
+.i-trash { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6h17M9 6V3.5h6V6M5.5 6l1 15h11l1-15M10 10v7M14 10v7'/></svg>"); }
+.i-motion { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v15.5l3.6-3.4 2.6 6 2.4-1-2.6-5.9H20z'/><path d='M2 8h4M3 12h3M2 16h4' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>"); }
+.i-wifi { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'><path d='M2.5 9a14 14 0 0 1 19 0M5.8 12.6a9 9 0 0 1 12.4 0M9.2 16.1a4 4 0 0 1 5.6 0'/><circle cx='12' cy='19.5' r='1.2' fill='black' stroke='none'/></svg>"); }
+.i-battery { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'><rect x='1.5' y='6.5' width='22' height='11' rx='3' fill='none' stroke='black' stroke-width='1.4'/><rect x='3.5' y='8.5' width='15' height='7' rx='1.5'/><path d='M25.5 10v4' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>"); }
+
+/* Mini progress spinner (ProgressView, mini). */
+.wg-spinner { position: relative; width: 11px; height: 11px; flex: none; }
+.wg-spinner i {
+  position: absolute;
+  left: 4.75px; top: 0;
+  width: 1.5px; height: 3.4px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  transform-origin: 0.75px 5.5px;
+}
+
+/* Chat card. */
+.wg-transcript { padding: 10px; overflow: hidden; }
+.wg-turn-head { display: flex; align-items: flex-start; gap: 6px; }
+.wg-prompt { font-size: 11px; font-weight: 600; color: rgba(0, 0, 0, 0.5); line-height: 14px; }
+.wg-turn > * + * { margin-top: 4px; }
+.wg-md { font-size: 12.5px; line-height: 16.5px; }
+.wg-md p { margin: 0; }
+.wg-md p + *, .wg-md ul + * { margin-top: 6px; }
+.wg-md ul { list-style: none; margin: 0; padding: 0; }
+.wg-md li { display: flex; gap: 5px; }
+.wg-md li + li { margin-top: 3px; }
+.wg-md li::before { content: "\u2022"; min-width: 12px; text-align: right; color: rgba(0, 0, 0, 0.5); }
+.wg-md b { font-weight: 600; }
+.wg-copy-row { display: flex; justify-content: flex-end; }
+.wg-copy { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500; color: rgba(0, 0, 0, 0.5); }
+.wg-copy .wg-i { width: 10px; height: 10px; }
+
+.wg-chip { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; }
+.wg-chip .wg-label { font-size: 11px; font-weight: 500; color: rgba(0, 0, 0, 0.5); }
+.wg-thumb {
+  position: relative;
+  width: 36px; height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+.wg-thumb-sm { width: 36px; height: 22px; border-radius: 3px; }
+
+.wg-input { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; }
+.wg-input > .wg-i:first-child { width: 12px; height: 12px; }
+.wg-field { position: relative; flex: 1; min-height: 16px; font-size: 13px; line-height: 16px; }
+.wg-field .wg-ph { display: block; color: rgba(0, 0, 0, 0.26); }
+/* With nothing typed, the caret sits before the placeholder. */
+.wg-field .wg-caret.wg-at-start { position: absolute; left: -1px; top: 0.5px; margin: 0; }
+.wg-field .wg-text { position: relative; }
+.wg-caret { display: inline-block; width: 1px; height: 15px; margin-left: 0.5px; vertical-align: -3px; background: #2F6FEB; }
+
+.wg-meter { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex: none; }
+.wg-meter span { width: 2.5px; border-radius: 2px; background: #FF3B30; }
+
+.wg-autosend { display: flex; align-items: center; gap: 8px; padding: 0 10px 4px; font-size: 11px; }
+.wg-bar { position: relative; width: 60px; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.1); overflow: hidden; flex: none; }
+.wg-bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #2F6FEB; }
+.wg-link { color: #2F6FEB; }
+
+.wg-footer { display: flex; align-items: center; gap: 8px; padding: 0 10px 6px; font-size: 10.5px; color: rgba(0, 0, 0, 0.5); }
+.wg-footer .wg-btn { width: 18px; }
+.wg-footer .wg-btn .wg-i { width: 11px; height: 11px; }
+.wg-model { display: inline-flex; align-items: center; gap: 3px; }
+.wg-model .wg-i { width: 7px; height: 8px; }
+
+/* Workflows card. */
+.wg-wf-head { display: flex; align-items: center; gap: 6px; padding: 9px 10px 7px; }
+.wg-wf-head .wg-title { font-size: 12.5px; font-weight: 600; }
+.wg-record {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 8px;
+  border-radius: 5px;
+  background: #FF3B30;
+  color: #FFFFFF;
+  font-size: 11.5px; font-weight: 600;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), 0 0.5px 1px rgba(0, 0, 0, 0.2);
+}
+.wg-record .wg-i { width: 11px; height: 11px; }
+.wg-wf-list { padding: 4px; }
+.wg-wf-row { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px; border-radius: 7px; }
+.wg-wf-row + .wg-wf-row { margin-top: 1px; }
+.wg-wf-row.wg-hover { background: rgba(0, 0, 0, 0.06); }
+.wg-wf-row .wg-name { font-size: 12px; font-weight: 500; }
+.wg-wf-row .wg-sum { font-size: 10.5px; color: rgba(0, 0, 0, 0.5); margin-top: 1px; }
+.wg-wf-row .wg-tools { display: none; gap: 8px; }
+.wg-wf-row.wg-hover .wg-tools { display: inline-flex; }
+.wg-wf-row .wg-run { color: rgba(0, 0, 0, 0.85); }
+.wg-wf-foot { display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 10.5px; }
+.wg-stepper { display: inline-flex; flex-direction: column; width: 11px; height: 15px; border-radius: 3px; background: #FFFFFF; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 0.5px 1px rgba(0, 0, 0, 0.15); }
+.wg-stepper .wg-i { width: 11px; height: 7.5px; color: rgba(0, 0, 0, 0.6); }
+
+/* The bar shown while a workflow runs. */
+.wg-control { width: 304px; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 9px 0 12px; transform-origin: 50% 100%; }
+.wg-control > .wg-i { width: 18px; height: 18px; }
+.wg-control .wg-title { font-size: 12px; font-weight: 600; }
+.wg-control .wg-detail { font-size: 10.5px; color: rgba(0, 0, 0, 0.5); font-variant-numeric: tabular-nums; margin-top: 1px; }
+.wg-cbtn { width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 0, 0, 0.08); display: inline-flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.85); flex: none; }
+.wg-cbtn .wg-i { width: 10px; height: 10px; }
+
+/* Captions under the screen. */
+.wg-caption {
+  position: absolute;
+  left: 120px; right: 120px;
+  top: 918px;
+  text-align: center;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #F3EFE6;
+}
+.wg-caption p { position: absolute; left: 0; right: 0; top: 0; margin: 0; }
+
+.wg-film [hidden] { display: none !important; }
+
+/* A spreadsheet window for the second film. */
+.wg-sheet { position: absolute; left: 0; top: 28px; right: 0; bottom: 0; font-size: 12px; }
+.wg-sheet .wg-cell {
+  position: absolute;
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-right: 0.5px solid #E3E3E3;
+  border-bottom: 0.5px solid #E3E3E3;
+  white-space: nowrap;
+}
+.wg-sheet .wg-num { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.wg-sheet .wg-colhead, .wg-sheet .wg-rowhead { background: #F4F4F4; color: rgba(0, 0, 0, 0.45); font-size: 11px; justify-content: center; }
+.wg-sheet .wg-colhead { height: 20px; }
+.wg-sheet .wg-label { font-weight: 600; }
+.wg-sel { position: absolute; border: 2px solid #2F6FEB; border-radius: 1px; pointer-events: none; }
+`;
+
+  // ../ui/wiggle-films.js
+  (function() {
+    "use strict";
+    const seg = (t, a3, b3) => t <= a3 ? 0 : t >= b3 ? 1 : (t - a3) / (b3 - a3);
+    const easeInOut = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+    const lerp = (a3, b3, p) => a3 + (b3 - a3) * p;
+    const within = (t, a3, b3) => t >= a3 && t < b3;
+    const timeIn = (t, spans) => spans.reduce((sum, [a3, b3]) => sum + Math.max(0, Math.min(t, b3) - a3), 0);
+    const make = (html) => {
+      const template = document.createElement("template");
+      template.innerHTML = html.trim();
+      return template.content.firstElementChild;
+    };
+    const icon = (name, extra = "") => `<i class="wg-i i-${name} ${extra}"></i>`;
+    const button2 = (name, extra = "") => `<span class="wg-btn ${extra}">${icon(name)}</span>`;
+    function centerOf(el, screen) {
+      let x = el.offsetWidth / 2, y = el.offsetHeight / 2, node = el;
+      while (node && node !== screen) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return [x, y];
+    }
+    function pointerAt(t, start, moves) {
+      let [x, y] = start;
+      for (const move of moves) {
+        if (t < move.at) break;
+        const p = easeInOut(seg(t, move.at, move.at + (move.dur ?? 0.5)));
+        const [tx, ty] = typeof move.to === "function" ? move.to() : move.to;
+        x = lerp(x, tx, p);
+        y = lerp(y, ty, p);
+      }
+      return [x, y];
+    }
+    function splitWords(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      for (const text of texts) {
+        const parts = text.textContent.split(/(\s+)/);
+        const fragment = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+          else {
+            const span = document.createElement("span");
+            span.className = "wg-w";
+            span.textContent = part;
+            fragment.appendChild(span);
           }
         }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(
-        "div",
-        {
-          style: {
-            position: "absolute",
-            left: 140,
-            right: 140,
-            top: 150,
-            bottom: 210,
-            borderRadius: 28,
-            background: "#1F1C27",
-            boxShadow: "inset 0 0 0 1px #2E2A38",
-            overflow: "hidden"
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("div", { style: { position: "absolute", left: 72, top: 64, right: 1e3 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: "0 0 28px", fontFamily: '"Space Grotesk", sans-serif', fontSize: 28, letterSpacing: "0.08em", textTransform: "uppercase", color: muted }, children: "On screen" }),
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: "0 0 18px", fontSize: 42, lineHeight: 1.35 }, children: "The page you were already reading." }),
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: 0, fontSize: 42, lineHeight: 1.35, color: "#8A8696" }, children: "You do not have to go find a chat window." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(
-              "svg",
-              {
-                viewBox: "0 0 24 32",
-                width: "48",
-                height: "64",
-                style: { position: "absolute", left: 780 + shake, top: 280 },
-                "aria-hidden": "true",
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("linearGradient", { id: "cursor-g", x1: "0", y1: "0", x2: "1", y2: "1", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("stop", { offset: "0", stopColor: "#4285F5" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("stop", { offset: "0.35", stopColor: "#E36194" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("stop", { offset: "0.7", stopColor: "#FABD1A" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("stop", { offset: "1", stopColor: "#38B366" })
-                  ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-                    "path",
-                    {
-                      d: "M2 2v22l5.2-4.8 3.6 8.3 3.6-1.5-3.5-8.1H18z",
-                      fill: rainbow > 0.5 ? "url(#cursor-g)" : paper,
-                      stroke: rainbow > 0.5 ? "#fff" : ink,
-                      strokeWidth: "1.6",
-                      strokeLinejoin: "round"
-                    }
-                  )
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(
-              "div",
-              {
-                style: {
-                  position: "absolute",
-                  left: 680,
-                  top: 150,
-                  width: 760,
-                  padding: 28,
-                  borderRadius: 28,
-                  background: "#fffdf8",
-                  color: ink,
-                  boxShadow: "0 24px 60px rgba(0,0,0,.35)",
-                  opacity: pop,
-                  transform: `translateY(${(1 - pop) * 16}px)`
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: 0, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", fontSize: 22, color: gold }, children: "Wiggle" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 22 }, children: choices.map((choice) => {
-                    const on = active?.key === choice.key;
-                    return /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(
-                      "div",
-                      {
-                        style: {
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "18px 18px",
-                          borderRadius: 16,
-                          background: on ? ink : paper,
-                          color: on ? paper : ink,
-                          border: "2px solid #D9D2C3",
-                          fontFamily: '"Space Grotesk", sans-serif',
-                          fontWeight: 700,
-                          fontSize: 28
-                        },
-                        children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", { children: [
-                            choice.ring ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("span", { style: { display: "inline-block", width: 16, height: 16, marginRight: 8, border: "3px solid #E23B2F", borderRadius: "50%" } }) : null,
-                            choice.label
-                          ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-                            "span",
-                            {
-                              style: {
-                                fontSize: 20,
-                                color: on ? "#FABD1A" : gold,
-                                border: `2px solid ${on ? "#3A3544" : "#D9D2C3"}`,
-                                borderRadius: 8,
-                                padding: "2px 8px",
-                                background: on ? "transparent" : "#fffdf8"
-                              },
-                              children: choice.key
-                            }
-                          )
-                        ]
-                      },
-                      choice.key
-                    );
-                  }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: "18px 0 0", minHeight: 40, fontSize: 26, color: "#4A4656" }, children: active ? active.line : "Pick one. Nothing is sent until you do." })
-                ]
-              }
-            )
-          ]
+        text.parentNode.replaceChild(fragment, text);
+      }
+      const words = Array.from(el.querySelectorAll(".wg-w"));
+      const blocks = Array.from(el.querySelectorAll("p, li")).map((block) => ({
+        el: block,
+        first: words.indexOf(block.querySelector(".wg-w"))
+      }));
+      return {
+        count: words.length,
+        show(n) {
+          words.forEach((word, i) => {
+            word.hidden = i >= n;
+          });
+          blocks.forEach((block) => {
+            block.el.hidden = block.first >= n;
+          });
         }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("div", { style: { position: "absolute", left: 120, right: 120, bottom: 48, textAlign: "center" }, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("p", { style: { margin: 0, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 48, letterSpacing: "-0.03em" }, children: caption }) })
+      };
+    }
+    const POINTER_SVG = '<svg viewBox="0 0 17 25" aria-hidden="true"><path d="M1.5 1.5v18l4.1-3.9 3 7 3-1.3-2.9-6.9h5.8z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    const SPINNER = `<span class="wg-spinner">${Array.from({ length: 8 }, (_, i) => `<i style="transform: rotate(${i * 45}deg)"></i>`).join("")}</span>`;
+    function drawSpinners(root2, t) {
+      const step = Math.floor(t * 12) % 8;
+      root2.querySelectorAll(".wg-spinner").forEach((spinner) => {
+        spinner.querySelectorAll("i").forEach((spoke, i) => {
+          spoke.style.opacity = String(0.25 + 0.75 * ((i - step + 8) % 8 / 7));
+        });
+      });
+    }
+    function menubar(app) {
+      return `
+      <div class="wg-menubar">
+        <b>${app}</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+        <span class="wg-sp"></span>
+        <span class="wg-status">${icon("motion")}${icon("wifi")}<i class="wg-i i-battery" style="width:20px"></i><span>Fri 9:41</span></span>
+      </div>`;
+    }
+    function stage(root2, app) {
+      root2.innerHTML = "";
+      const film2 = make(`
+      <div class="wg-film">
+        <div class="wg-strip"></div>
+        <div class="wg-screen">${menubar(app)}</div>
+        <div class="wg-caption"></div>
+      </div>`);
+      root2.appendChild(film2);
+      const screen = film2.querySelector(".wg-screen");
+      const pointer = make(`<div class="wg-pointer">${POINTER_SVG}</div>`);
+      const ring = make('<div class="wg-ring"><div class="wg-glow"></div><div class="wg-band"></div></div>');
+      return { film: film2, screen, pointer, ring, caption: film2.querySelector(".wg-caption") };
+    }
+    function captions(container2, list) {
+      container2.innerHTML = list.map(([, , text]) => `<p>${text}</p>`).join("");
+      const lines = Array.from(container2.children);
+      return (t) => {
+        list.forEach(([start, end], i) => {
+          const fade = Math.min(start === 0 ? 1 : seg(t, start, start + 0.25), 1 - seg(t, end - 0.2, end));
+          lines[i].style.opacity = String(fade);
+          lines[i].style.transform = `translateY(${start === 0 ? 0 : (1 - easeOut(seg(t, start, start + 0.3))) * 14}px)`;
+        });
+      };
+    }
+    function drawPointer(parts, t, [x, y], ring) {
+      const press = ring.clicks.some((c3) => within(t, c3, c3 + 0.14)) ? 0.86 : 1;
+      parts.pointer.style.transform = `translate(${x - 1.5}px, ${y - 1.5}px) scale(${press})`;
+      parts.pointer.style.transformOrigin = "1.5px 1.5px";
+      let scale = 0, opacity2 = 0;
+      for (const [shown, hidden] of ring.visible) {
+        if (t < shown) continue;
+        if (t < hidden) {
+          const since = t - shown;
+          opacity2 = seg(t, shown, shown + 0.15);
+          scale = 1 - 0.7 * Math.exp(-9 * since) * Math.cos(14 * since);
+        } else if (t < hidden + 0.2) {
+          const p = seg(t, hidden, hidden + 0.2);
+          opacity2 = 1 - p;
+          scale = lerp(1, 0.3, p);
+        }
+      }
+      const busyFor = timeIn(t, ring.busy);
+      const spin = (t * 180 + busyFor * 360) % 360;
+      const busySpan = ring.busy.find(([a3, b3]) => within(t, a3, b3));
+      const breathe = busySpan ? 1 + 0.06 * (1 - Math.cos((t - busySpan[0]) / 0.52 * Math.PI)) : 1;
+      parts.ring.style.opacity = String(opacity2);
+      parts.ring.style.transform = `translate(${x + 6}px, ${y + 10}px) scale(${scale * breathe})`;
+      parts.ring.style.setProperty("--spin", `${spin}deg`);
+    }
+    function drawBorder(card, t, busySpans) {
+      const busy = busySpans.some(([a3, b3]) => within(t, a3, b3));
+      card.classList.toggle("wg-busy", busy);
+      card.style.setProperty("--spin", `${timeIn(t, busySpans) * 240 % 360}deg`);
+    }
+    function chatCard() {
+      const card = make(`
+      <div class="wg-card wg-chat">
+        <div class="wg-transcript" hidden>
+          <div class="wg-turn">
+            <div class="wg-turn-head"><span class="wg-turn-thumb" hidden></span><span class="wg-prompt"></span></div>
+            <div class="wg-waiting">${SPINNER}</div>
+            <div class="wg-md"></div>
+            <div class="wg-copy-row"><span class="wg-copy">${icon("doc")}Copy answer</span></div>
+          </div>
+        </div>
+        <div class="wg-divider wg-after-transcript" hidden></div>
+        <div class="wg-chip" hidden>
+          <span class="wg-thumb"></span><span class="wg-label">Screenshot</span><span style="flex:1"></span>
+          ${button2("save")}${button2("xfill")}
+        </div>
+        <div class="wg-input">
+          ${icon("sparkle", "wg-spectrum")}
+          <div class="wg-field"><span class="wg-ph"></span><span class="wg-text"></span><span class="wg-caret"></span></div>
+          <span class="wg-capturing" hidden>${SPINNER}</span>
+          ${button2("camera", "wg-camera")}
+          ${button2("mic", "wg-mic")}
+          <span class="wg-meter" hidden><span></span><span></span><span></span><span></span></span>
+          ${button2("list", "wg-list")}
+          ${button2("stopfill", "wg-stop")}
+        </div>
+        <div class="wg-autosend" hidden>
+          <span class="wg-bar"><span></span></span><span class="wg-secondary">Sending\u2026 esc to edit</span><span style="flex:1"></span><span class="wg-link">Don't Send</span>
+        </div>
+        <div class="wg-footer">
+          <span class="wg-model">Apple Intelligence${icon("updown")}</span>
+          <span style="flex:1"></span>
+          ${button2("compose", "wg-new")}
+          ${button2("pin")}
+          <span>\u21A9 send \xB7 esc to close</span>
+        </div>
+      </div>`);
+      const q = (selector) => card.querySelector(selector);
+      return {
+        card,
+        transcript: q(".wg-transcript"),
+        divider: q(".wg-after-transcript"),
+        turnThumb: q(".wg-turn-thumb"),
+        prompt: q(".wg-prompt"),
+        waiting: q(".wg-waiting"),
+        md: q(".wg-md"),
+        copy: q(".wg-copy-row"),
+        chip: q(".wg-chip"),
+        chipThumb: q(".wg-chip .wg-thumb"),
+        placeholder: q(".wg-ph"),
+        text: q(".wg-text"),
+        caret: q(".wg-caret"),
+        capturing: q(".wg-capturing"),
+        camera: q(".wg-camera"),
+        mic: q(".wg-mic"),
+        meter: q(".wg-meter"),
+        meterBars: Array.from(card.querySelectorAll(".wg-meter span")),
+        list: q(".wg-list"),
+        stop: q(".wg-stop"),
+        autosend: q(".wg-autosend"),
+        autosendBar: q(".wg-bar > span"),
+        newChat: q(".wg-new")
+      };
+    }
+    const typed = (text, t, start, end) => text.slice(0, Math.round(text.length * seg(t, start, end)));
+    function drawField(chat, t, { text, placeholder, focused = true, typing = false }) {
+      chat.text.textContent = text;
+      chat.placeholder.textContent = placeholder;
+      chat.placeholder.hidden = text.length > 0;
+      chat.caret.classList.toggle("wg-at-start", text.length === 0);
+      chat.caret.hidden = !focused || !typing && Math.floor(t / 0.53) % 2 === 1;
+    }
+    function drawCardPresence(card, t, shownAt, hiddenAt) {
+      const visible = t >= shownAt && t < hiddenAt + 0.1;
+      card.hidden = !visible;
+      if (!visible) return;
+      const p = easeOut(seg(t, shownAt, shownAt + 0.2));
+      const out = seg(t, hiddenAt, hiddenAt + 0.1);
+      card.style.opacity = String(p * (1 - out));
+      card.style.transform = `scale(${lerp(0.96, 1, p)})`;
+    }
+    const TRIALS = [46, 49, 52, 55, 57, 61, 41, 50, 62, 65, 69, 71];
+    const PAID = [72, 74, 75, 79, 80, 84, 70, 76, 85, 87, 88, 91];
+    const TARGET = 45;
+    function chartSVG() {
+      const x0 = 64, x1 = 736, top = 52, bottom = 296;
+      const x = (i) => x0 + i * (x1 - x0) / 11;
+      const y = (v) => bottom - v / 100 * (bottom - top);
+      const line = (values) => values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const grid = [0, 25, 50, 75, 100].map((v) => `<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" stroke="#E8E8E8"/><text x="${x0 - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+      const labels = TRIALS.map((_, i) => `<text x="${x(i)}" y="${bottom + 22}" text-anchor="middle">W${i + 1}</text>`).join("");
+      const dots = (values, color) => values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#fff" stroke="${color}" stroke-width="2"/>`).join("");
+      return `
+      <svg viewBox="0 0 760 338" width="760" height="338" style="position:absolute;left:0;top:28px;font:11px -apple-system,BlinkMacSystemFont,Inter,sans-serif;fill:#8A8A8E">
+        <g transform="translate(24 24)">
+          <line x1="0" x2="16" y1="0" y2="0" stroke="#3B76E0" stroke-width="2.5"/><text x="22" y="4" fill="#3C3C43">Trials</text>
+          <line x1="78" x2="94" y1="0" y2="0" stroke="#E8B931" stroke-width="2.5"/><text x="100" y="4" fill="#3C3C43">Paid</text>
+          <line x1="146" x2="162" y1="0" y2="0" stroke="#3F9A62" stroke-width="1.6" stroke-dasharray="4 3"/><text x="168" y="4" fill="#3C3C43">Target</text>
+        </g>
+        ${grid}${labels}
+        <line x1="${x0}" x2="${x1}" y1="${y(TARGET)}" y2="${y(TARGET)}" stroke="#3F9A62" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <polyline points="${line(PAID)}" fill="none" stroke="#E8B931" stroke-width="2.5" stroke-linejoin="round"/>
+        <polyline points="${line(TRIALS)}" fill="none" stroke="#3B76E0" stroke-width="2.5" stroke-linejoin="round"/>
+        ${dots(PAID, "#E8B931")}${dots(TRIALS, "#3B76E0")}
+      </svg>`;
+    }
+    function miniScreen(fill) {
+      return `<svg viewBox="0 0 840 420" preserveAspectRatio="xMidYMid ${fill ? "slice" : "meet"}" style="display:block;width:100%;height:100%">
+      <defs><linearGradient id="wg-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4C9B8"/><stop offset=".5" stop-color="#E6E1EC"/><stop offset="1" stop-color="#B9CCF2"/></linearGradient></defs>
+      <rect width="840" height="420" fill="url(#wg-wall)"/>
+      <rect width="840" height="24" fill="#fff" opacity=".6"/>
+      <rect x="40" y="40" width="760" height="366" rx="10" fill="#fff"/>
+      <rect x="40" y="40" width="760" height="28" rx="10" fill="#F2F2F2"/>
+      <g transform="translate(40 68)">
+        <polyline points="${PAID.map((v, i) => `${64 + i * 61},${296 - v * 2.44}`).join(" ")}" fill="none" stroke="#E8B931" stroke-width="7"/>
+        <polyline points="${TRIALS.map((v, i) => `${64 + i * 61},${296 - v * 2.44}`).join(" ")}" fill="none" stroke="#3B76E0" stroke-width="7"/>
+      </g>
+    </svg>`;
+    }
+    const shake = {
+      duration: 18,
+      build(root2) {
+        const parts = stage(root2, "Reports");
+        const { screen } = parts;
+        const win = make(`<div class="wg-win" style="left:40px;top:40px;width:760px;height:366px">
+          <div class="wg-titlebar"><span class="wg-lights"><span></span><span></span><span></span></span>Signups by week</div>
+          ${chartSVG()}
+        </div>`);
+        screen.appendChild(win);
+        const chat = chatCard();
+        screen.appendChild(chat.card);
+        screen.appendChild(parts.ring);
+        screen.appendChild(parts.pointer);
+        chat.chipThumb.innerHTML = miniScreen(true);
+        chat.turnThumb.innerHTML = miniScreen(false);
+        chat.turnThumb.style.cssText = "width:48px;height:24px;border-radius:3px;overflow:hidden;flex:none";
+        chat.md.innerHTML = `
+        <p>Trials fell by about a third in week 7, from <b>61</b> to <b>41</b>, then recovered by week 9.</p>
+        <ul>
+          <li><span><b>Paid</b> (yellow) dipped less, from 84 to 70.</span></li>
+          <li><span>Week 7 is the only week below the dashed <b>target</b> line.</span></li>
+        </ul>`;
+        const reply = splitWords(chat.md);
+        const anchor = [280, 96];
+        chat.card.style.left = `${anchor[0] + 22}px`;
+        chat.card.style.top = `${anchor[1] + 22}px`;
+        const T = {
+          shakeStart: 2.4,
+          shakeEnd: 3.4,
+          open: 3.5,
+          toCamera: 4.5,
+          click: 5.2,
+          captured: 5.8,
+          typeStart: 6.3,
+          typeEnd: 8.1,
+          send: 8.4,
+          streamStart: 9.3,
+          streamEnd: 12.3,
+          close: 14.6
+        };
+        const question = "What happened after week 6?";
+        const busy = [[T.click, T.captured], [T.send, T.streamEnd]];
+        const ring = { visible: [[T.open - 0.05, T.close]], busy, clicks: [T.click] };
+        const drawCaption = captions(parts.caption, [
+          [0, 2.3, "You're stuck on something on screen."],
+          [2.3, 3.6, "Shake the pointer."],
+          [3.6, 5, "Wiggle opens right at the cursor."],
+          [5, 8.3, "The camera button attaches this screen."],
+          [8.3, 12.4, "Ask about it. The answer streams in."],
+          [12.4, 14.6, "Copy it, or ask a follow-up."],
+          [14.6, 16.3, "Esc, or another wiggle, closes it."],
+          [16.3, 18, "Wiggle for Mac. Early access."]
+        ]);
+        function drawUI(t) {
+          drawCardPresence(chat.card, t, T.open, T.close);
+          drawBorder(chat.card, t, busy);
+          const capturing = within(t, T.click, T.captured);
+          const attached = within(t, T.captured, T.send);
+          const sent = t >= T.send;
+          chat.capturing.hidden = !capturing;
+          chat.camera.hidden = capturing;
+          chat.chip.hidden = !attached;
+          chat.transcript.hidden = !sent;
+          chat.divider.hidden = !sent;
+          chat.newChat.hidden = !sent;
+          chat.stop.hidden = !within(t, T.send, T.streamEnd);
+          chat.turnThumb.hidden = !sent;
+          chat.prompt.textContent = question;
+          chat.waiting.hidden = !within(t, T.send, T.streamStart);
+          reply.show(Math.round(reply.count * seg(t, T.streamStart, T.streamEnd)));
+          chat.md.hidden = t < T.streamStart;
+          chat.copy.hidden = t < T.streamEnd;
+          const placeholder = capturing ? "Capturing\u2026" : attached ? "Ask about this screen\u2026" : sent ? "Ask a follow-up\u2026" : "Ask anything\u2026";
+          drawField(chat, t, {
+            text: attached ? typed(question, t, T.typeStart, T.typeEnd) : "",
+            placeholder,
+            typing: within(t, T.typeStart, T.typeEnd + 0.1)
+          });
+          drawSpinners(chat.card, t);
+        }
+        let targets = null;
+        document.fonts?.ready.then(() => {
+          targets = null;
+        });
+        function measure() {
+          drawUI(T.toCamera);
+          targets = { camera: centerOf(chat.camera, screen) };
+        }
+        return (t) => {
+          if (!targets && screen.offsetWidth > 0) measure();
+          drawUI(t);
+          drawCaption(t);
+          let [x, y] = pointerAt(t, [232, 150], [
+            { at: 0.6, to: anchor, dur: 1.6 },
+            { at: T.toCamera, to: () => targets ? targets.camera : anchor, dur: 0.6 },
+            { at: T.captured + 0.2, to: [anchor[0] - 6, anchor[1] + 4], dur: 0.7 }
+          ]);
+          const p = seg(t, T.shakeStart, T.shakeEnd);
+          if (p > 0 && p < 1) x += 30 * Math.sin(p * 5 * Math.PI) * Math.min(1, Math.sin(p * Math.PI) * 2.5);
+          drawPointer(parts, t, [x, y], ring);
+        };
+      }
+    };
+    const SHEET = {
+      left: 40,
+      top: 40,
+      rowHead: 34,
+      col: 140,
+      colHead: 20,
+      row: 24,
+      columns: ["A", "B", "C", "D", "E"],
+      rows: [
+        ["Week", "Region", "Sales", "Tax (18%)"],
+        ["W1", "North", "2,180", "392.40"],
+        ["W2", "South", "1,940", "349.20"],
+        ["W3", "East", "2,310", "415.80"],
+        ["W4", "North", "2,060", "370.80"]
+      ]
+    };
+    const cellCenter = (col, row) => [
+      SHEET.left + SHEET.rowHead + col * SHEET.col + SHEET.col / 2,
+      SHEET.top + 28 + SHEET.colHead + (row - 1) * SHEET.row + SHEET.row / 2
+    ];
+    function sheetHTML() {
+      const cells = [];
+      const at = (col, row, text, cls = "") => {
+        const x = SHEET.rowHead + col * SHEET.col, y = SHEET.colHead + (row - 1) * SHEET.row;
+        cells.push(`<div class="wg-cell ${cls}" data-cell="${col},${row}" style="left:${x}px;top:${y}px;width:${SHEET.col}px">${text}</div>`);
+      };
+      cells.push(`<div class="wg-cell wg-colhead" style="left:0;top:0;width:${SHEET.rowHead}px"></div>`);
+      SHEET.columns.forEach((letter, col) => {
+        cells.push(`<div class="wg-cell wg-colhead" style="left:${SHEET.rowHead + col * SHEET.col}px;top:0;width:${SHEET.col}px">${letter}</div>`);
+      });
+      for (let row = 1; row <= 12; row++) {
+        cells.push(`<div class="wg-cell wg-rowhead" style="left:0;top:${SHEET.colHead + (row - 1) * SHEET.row}px;width:${SHEET.rowHead}px">${row}</div>`);
+        for (let col = 0; col < SHEET.columns.length; col++) {
+          const text = SHEET.rows[row - 1]?.[col] ?? "";
+          const numeric = col >= 2;
+          at(col, row, text, `${row === 1 ? "wg-label" : ""} ${numeric && row > 1 ? "wg-num" : ""}`);
+        }
+      }
+      return `<div class="wg-sheet">${cells.join("")}<div class="wg-sel"></div></div>`;
+    }
+    function workflowCard() {
+      const rows = [
+        ["Fill weekly totals", "14 steps \xB7 4 s"],
+        ["Out-of-office reply", "6 steps \xB7 8 s"],
+        ["Rename screenshots", "9 steps \xB7 12 s"]
+      ];
+      const card = make(`
+      <div class="wg-card wg-workflows">
+        <div class="wg-wf-head">
+          ${button2("back")}
+          ${icon("list", "wg-spectrum")}
+          <span class="wg-title">Workflows</span>
+          <span style="flex:1"></span>
+          <span class="wg-record">${icon("record")}Record</span>
+        </div>
+        <div class="wg-divider"></div>
+        <div class="wg-wf-list">
+          ${rows.map(([name, summary]) => `
+            <div class="wg-wf-row">
+              <div><div class="wg-name">${name}</div><div class="wg-sum">${summary}</div></div>
+              <span style="flex:1"></span>
+              <span class="wg-tools">${button2("pencil")}${button2("bubble")}${button2("trash")}</span>
+              ${button2("play", "wg-run")}
+            </div>`).join("")}
+        </div>
+        <div class="wg-divider"></div>
+        <div class="wg-wf-foot">
+          <span>Run 1\xD7</span>
+          <span class="wg-stepper"><i class="wg-i i-updown" style="height:15px"></i></span>
+          <span style="flex:1"></span>
+          <span class="wg-secondary">esc pauses \xB7 wiggle stops</span>
+        </div>
+      </div>`);
+      return { card, rows: Array.from(card.querySelectorAll(".wg-wf-row")), runs: Array.from(card.querySelectorAll(".wg-run")) };
+    }
+    function controlBar() {
+      const card = make(`
+      <div class="wg-card wg-control">
+        <i class="wg-i i-playcircle wg-spectrum wg-symbol"></i>
+        <div style="min-width:0"><div class="wg-title">Fill weekly totals</div><div class="wg-detail"></div></div>
+        <span style="flex:1"></span>
+        <span class="wg-cbtn wg-pause">${icon("pause")}</span>
+        <span class="wg-cbtn wg-stopbtn">${icon("stop")}</span>
+      </div>`);
+      return {
+        card,
+        symbol: card.querySelector(".wg-symbol"),
+        detail: card.querySelector(".wg-detail"),
+        pause: card.querySelector(".wg-pause"),
+        stop: card.querySelector(".wg-stopbtn")
+      };
+    }
+    const ask = {
+      duration: 23.5,
+      build(root2) {
+        const parts = stage(root2, "Sheets");
+        const { screen } = parts;
+        const win = make(`<div class="wg-win" style="left:${SHEET.left}px;top:${SHEET.top}px;width:760px;height:366px">
+          <div class="wg-titlebar"><span class="wg-lights"><span></span><span></span><span></span></span>Weekly sales</div>
+          ${sheetHTML()}
+        </div>`);
+        screen.appendChild(win);
+        const cell = (col, row) => win.querySelector(`[data-cell="${col},${row}"]`);
+        const selection = win.querySelector(".wg-sel");
+        const chat = chatCard();
+        const flows = workflowCard();
+        const bar = controlBar();
+        screen.append(chat.card, flows.card, bar.card, parts.ring, parts.pointer);
+        chat.md.innerHTML = "<p><b>441.</b> That's 2,450 \xD7 0.18.</p>";
+        const reply = splitWords(chat.md);
+        const anchor = [300, 70];
+        for (const card of [chat.card, flows.card]) {
+          card.style.left = `${anchor[0] + 22}px`;
+          card.style.top = `${anchor[1] + 22}px`;
+        }
+        bar.card.style.left = `${(840 - 304) / 2}px`;
+        bar.card.style.top = `${420 - 12 - 62 + 8}px`;
+        const T = {
+          open: -1,
+          toMic: 0.9,
+          micClick: 1.5,
+          speakStart: 2,
+          speakEnd: 4.3,
+          heard: 4.6,
+          send: 6.6,
+          streamStart: 7.2,
+          streamEnd: 8.4,
+          toList: 9.4,
+          listClick: 10.1,
+          toRow: 10.8,
+          toPlay: 11.6,
+          playClick: 12.2,
+          countdown: 12.75,
+          runStart: 15.75,
+          finished: 19.3,
+          barHidden: 21.8
+        };
+        const question = "What's 18% of 2450";
+        const spoken = ["What's", "What's 18%", "What's 18% of", "What's 18% of 2450"];
+        const steps = [];
+        const addStep = (at, kind, value) => steps.push({ at, kind, value });
+        addStep(16, "click", [0, 6]);
+        ["W", "5"].forEach((c3, i) => addStep(16.25 + i * 0.15, "key", c3));
+        addStep(16.8, "click", [1, 6]);
+        ["W", "e", "s", "t"].forEach((c3, i) => addStep(17.05 + i * 0.13, "key", c3));
+        addStep(17.9, "click", [2, 6]);
+        ["2", "4", "5", "0"].forEach((c3, i) => addStep(18.15 + i * 0.13, "key", c3));
+        addStep(18.85, "return");
+        const clickTimes = steps.filter((s) => s.kind === "click").map((s) => s.at);
+        const chatBusy = [[T.micClick, T.heard], [T.send, T.streamEnd]];
+        const barBusy = [[T.countdown - 0.35, T.finished]];
+        const ring = {
+          visible: [[T.open, T.playClick + 0.2]],
+          busy: chatBusy,
+          clicks: [T.micClick, T.listClick, T.playClick, ...clickTimes]
+        };
+        const drawCaption = captions(parts.caption, [
+          [0, 1.4, "Ask out loud."],
+          [1.4, 4.6, "Click the mic and talk. It's transcribed on your Mac."],
+          [4.6, 6.6, "After a pause it sends. Esc lets you edit first."],
+          [6.6, 9.4, "The answer appears at the cursor."],
+          [9.4, 12.3, "Workflows replay clicks and typing you recorded."],
+          [12.3, 15.7, "A run starts after a 3-second countdown."],
+          [15.7, 19.3, "A small bar shows each step. Esc pauses; a wiggle stops."],
+          [19.3, 21.8, "It clicks the same spots you did."],
+          [21.8, 23.5, "Wiggle for Mac. Early access."]
+        ]);
+        function drawSheet(t) {
+          const typedInto = /* @__PURE__ */ new Map();
+          let selected = [3, 5], editing = null;
+          for (const step of steps) {
+            if (t < step.at) break;
+            if (step.kind === "click") {
+              selected = step.value;
+              editing = selected;
+            } else if (step.kind === "key") {
+              const key = editing.join();
+              typedInto.set(key, (typedInto.get(key) ?? "") + step.value);
+            } else if (step.kind === "return") {
+              selected = [2, 7];
+              editing = null;
+            }
+          }
+          const entries = { "0,6": "W5", "1,6": "West", "2,6": "2450" };
+          for (const key of Object.keys(entries)) {
+            const [col, row] = key.split(",").map(Number);
+            let text = typedInto.get(key) ?? "";
+            if (col === 2 && !editing && text === "2450") text = "2,450";
+            cell(col, row).textContent = text;
+            cell(col, row).classList.toggle("wg-num", col === 2 && text === "2,450");
+          }
+          const done = t >= steps[steps.length - 1].at;
+          cell(3, 6).textContent = done ? "441.00" : "";
+          cell(3, 6).classList.add("wg-num");
+          const x = SHEET.rowHead + selected[0] * SHEET.col, y = SHEET.colHead + (selected[1] - 1) * SHEET.row;
+          selection.style.cssText = `left:${x - 1}px;top:${y - 1}px;width:${SHEET.col + 1}px;height:${SHEET.row + 1}px`;
+        }
+        function drawChat(t) {
+          drawCardPresence(chat.card, t, T.open, T.listClick);
+          drawBorder(chat.card, t, chatBusy);
+          const listening = within(t, T.micClick, T.heard);
+          const waitingToSend = within(t, T.heard, T.send);
+          const sent = t >= T.send;
+          chat.mic.hidden = listening;
+          chat.meter.hidden = !listening;
+          chat.capturing.hidden = true;
+          chat.chip.hidden = true;
+          chat.turnThumb.hidden = true;
+          chat.transcript.hidden = !sent;
+          chat.divider.hidden = !sent;
+          chat.newChat.hidden = !sent;
+          chat.stop.hidden = !within(t, T.send, T.streamEnd);
+          chat.prompt.textContent = question;
+          chat.waiting.hidden = !within(t, T.send, T.streamStart);
+          reply.show(Math.round(reply.count * seg(t, T.streamStart, T.streamEnd)));
+          chat.md.hidden = t < T.streamStart;
+          chat.copy.hidden = t < T.streamEnd;
+          chat.autosend.hidden = !waitingToSend;
+          chat.autosendBar.style.width = `${(1 - seg(t, T.heard, T.send)) * 100}%`;
+          const heardWords = Math.floor(seg(t, T.speakStart, T.speakEnd) * spoken.length + 1e-4);
+          const text = listening || waitingToSend ? heardWords > 0 ? spoken[Math.min(heardWords, spoken.length) - 1] : "" : "";
+          drawField(chat, t, {
+            text,
+            placeholder: listening ? "Listening on this Mac\u2026 (start with \u201Cscreenshot\u201D to attach one)" : sent ? "Ask a follow-up\u2026" : "Ask anything\u2026",
+            typing: listening
+          });
+          const talking = within(t, T.speakStart - 0.1, T.speakEnd + 0.1);
+          const level = talking ? 0.35 + 0.65 * Math.abs(Math.sin(t * 11.3) * Math.sin(t * 4.1 + 1)) : 0.04;
+          [0.55, 0.85, 1, 0.7].forEach((weight, i) => {
+            chat.meterBars[i].style.height = `${4 + 12 * level * weight}px`;
+          });
+          drawSpinners(chat.card, t);
+        }
+        function drawWorkflows(t) {
+          drawCardPresence(flows.card, t, T.listClick, T.playClick);
+          flows.rows.forEach((row, i) => row.classList.toggle("wg-hover", i === 0 && within(t, T.toRow + 0.4, T.playClick + 0.1)));
+        }
+        function drawBar(t) {
+          const shown = t >= T.countdown - 0.35 && t < T.barHidden + 0.25;
+          bar.card.hidden = !shown;
+          if (!shown) return;
+          const appear = easeOut(seg(t, T.countdown - 0.35, T.countdown - 0.15));
+          const leave = seg(t, T.barHidden, T.barHidden + 0.25);
+          bar.card.style.opacity = String(appear * (1 - leave));
+          drawBorder(bar.card, t, barBusy);
+          const finished = t >= T.finished;
+          bar.pause.hidden = finished || t < T.runStart;
+          bar.stop.hidden = finished;
+          bar.symbol.className = finished ? "wg-i i-checkcircle wg-symbol" : "wg-i i-playcircle wg-spectrum wg-symbol";
+          bar.symbol.style.color = finished ? "#34C759" : "";
+          if (finished) bar.detail.textContent = "Finished \xB7 14 steps";
+          else if (t < T.runStart) bar.detail.textContent = `Starting in ${3 - Math.floor(t - T.countdown)}\u2026 \xB7 esc cancels`;
+          else {
+            const done = steps.filter((s) => t >= s.at).length;
+            bar.detail.textContent = `Step ${Math.min(done + 1, 14)} of 14`;
+          }
+        }
+        function drawUI(t) {
+          drawSheet(t);
+          drawChat(t);
+          drawWorkflows(t);
+          drawBar(t);
+        }
+        let targets = null;
+        document.fonts?.ready.then(() => {
+          targets = null;
+        });
+        function measure() {
+          drawUI(T.toMic);
+          const mic = centerOf(chat.mic, screen);
+          drawUI(T.toList);
+          const list = centerOf(chat.list, screen);
+          drawUI(T.toRow + 0.5);
+          const row = centerOf(flows.rows[0], screen);
+          const play = centerOf(flows.runs[0], screen);
+          targets = { mic, list, row: [row[0] - 90, row[1] + 4], play };
+        }
+        const target = (name) => () => targets ? targets[name] : anchor;
+        return (t) => {
+          if (!targets && screen.offsetWidth > 0) measure();
+          drawUI(t);
+          drawCaption(t);
+          const moves = [
+            { at: T.toMic, to: target("mic"), dur: 0.55 },
+            { at: T.micClick + 0.3, to: [anchor[0] - 4, anchor[1] + 2], dur: 0.7 },
+            { at: T.toList, to: target("list"), dur: 0.6 },
+            { at: T.toRow, to: target("row"), dur: 0.5 },
+            { at: T.toPlay, to: target("play"), dur: 0.5 }
+          ];
+          for (const at of clickTimes) {
+            const step = steps.find((s) => s.at === at);
+            moves.push({ at: at - 0.3, to: cellCenter(step.value[0], step.value[1]), dur: 0.28 });
+          }
+          moves.push({ at: T.finished + 0.3, to: [560, 300], dur: 0.8 });
+          drawPointer(parts, t, pointerAt(t, anchor, moves), ring);
+        };
+      }
+    };
+    globalThis.WiggleFilms = { shake, ask };
+  })();
+
+  // src/WiggleAsk.tsx
+  var import_jsx_runtime66 = __toESM(require_jsx_runtime());
+  var film = globalThis.WiggleFilms.ask;
+  var FPS = 30;
+  var DURATION = Math.round(film.duration * FPS);
+  var WiggleAsk = () => {
+    const frame = useCurrentFrame();
+    const host = (0, import_react144.useRef)(null);
+    const render = (0, import_react144.useRef)(null);
+    (0, import_react144.useLayoutEffect)(() => {
+      const root2 = host.current;
+      if (!root2) return;
+      render.current = film.build(root2);
+      return () => {
+        render.current = null;
+        root2.innerHTML = "";
+      };
+    }, []);
+    (0, import_react144.useLayoutEffect)(() => {
+      render.current?.(frame / FPS);
+    }, [frame]);
+    return /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(AbsoluteFill, { style: { background: "#14121A" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("style", { children: wiggle_ui_default }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("div", { ref: host, style: { position: "absolute", inset: 0 } })
     ] });
   };
 

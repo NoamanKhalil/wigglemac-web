@@ -1,0 +1,309 @@
+/*
+  Wiggle's real interface, redrawn for the demo films.
+  Sizes are the app's points (Sources/Wiggle/UI/PromptPanel.swift, WorkflowControls.swift, CursorGlow.swift);
+  .wg-screen scales them up. Every class starts with "wg-" so the films can share a page with the site.
+*/
+
+.wg-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #14121A;
+  color: #F3EFE6;
+  font-family: Inter, sans-serif;
+}
+.wg-film * { box-sizing: border-box; }
+
+.wg-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  background: linear-gradient(90deg, #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366);
+}
+
+/* A Mac screen, in points, shown at 2×. */
+.wg-screen {
+  position: absolute;
+  left: 120px;
+  top: 52px;
+  width: 840px;
+  height: 420px;
+  transform: scale(2);
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px #2E2A38;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif;
+  color: rgba(0, 0, 0, 0.85);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse at 12% 8%, #F4C9B8 0%, transparent 55%),
+    radial-gradient(ellipse at 88% 92%, #B9CCF2 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 10%, #E7D3F3 0%, transparent 50%),
+    #E6E1EC;
+}
+
+.wg-menubar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 18px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+.wg-menubar b { font-weight: 700; }
+.wg-menubar .wg-sp { flex: 1; }
+.wg-menubar .wg-status { display: flex; align-items: center; gap: 14px; }
+.wg-menubar .wg-i { width: 15px; height: 15px; }
+
+/* A window of some other app. */
+.wg-win {
+  position: absolute;
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 14px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.wg-titlebar {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  background: #F6F6F6;
+}
+.wg-lights { position: absolute; left: 12px; top: 8px; display: flex; gap: 8px; }
+.wg-lights span { width: 12px; height: 12px; border-radius: 50%; }
+.wg-lights span:nth-child(1) { background: #FF5F57; }
+.wg-lights span:nth-child(2) { background: #FEBC2E; }
+.wg-lights span:nth-child(3) { background: #28C840; }
+
+/* Pointer, ring and glow. */
+.wg-pointer { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 30; pointer-events: none; }
+.wg-pointer svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+.wg-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 25; pointer-events: none; }
+.wg-ring > div { position: absolute; border-radius: 50%; }
+.wg-ring .wg-glow {
+  left: -36px; top: -36px; width: 72px; height: 72px;
+  opacity: 0.35;
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 71%);
+  mask: radial-gradient(circle, #000 30%, transparent 71%);
+}
+.wg-ring .wg-band {
+  left: -25.5px; top: -25.5px; width: 51px; height: 51px;
+  -webkit-mask: radial-gradient(circle, transparent 22px, #000 22.5px, #000 25px, transparent 25.5px);
+  mask: radial-gradient(circle, transparent 22px, #000 22.5px, #000 25px, transparent 25.5px);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.wg-ring .wg-glow, .wg-ring .wg-band {
+  background: conic-gradient(from var(--spin, 0deg), #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5);
+}
+
+/* The panel: frosted glass, a tint for contrast, and the multicolor border. */
+.wg-card {
+  position: absolute;
+  width: 344px;
+  border-radius: 12px;
+  background: rgba(244, 244, 244, 0.74);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  transform-origin: 50% 0;
+}
+.wg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: var(--bw, 1px);
+  background: conic-gradient(from calc(90deg + var(--spin, 0deg)), #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--bo, 0.7);
+  pointer-events: none;
+}
+.wg-card.wg-busy { --bw: 1.5px; --bo: 1; }
+
+.wg-secondary { color: rgba(0, 0, 0, 0.5); }
+.wg-divider { height: 0.5px; background: rgba(0, 0, 0, 0.1); }
+.wg-row { display: flex; align-items: center; }
+.wg-row .wg-sp { flex: 1; }
+
+/* Icons: SF Symbols redrawn as masks, so they take the text color. */
+.wg-i {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+.wg-spectrum { background: conic-gradient(from 90deg, #4285F5, #946BDB, #E36194, #ED4D3D, #FABD1A, #38B366, #4285F5); }
+.wg-btn { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.5); flex: none; }
+
+.i-sparkle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5c.9 5.6 3.9 8.6 10.5 10.5-6.6 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.1 13.9 1.5 12 8.1 10.1 11.1 7.1 12 1.5z'/></svg>"); }
+.i-camera { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 8V5.5a3 3 0 0 1 3-3H8M16 2.5h2.5a3 3 0 0 1 3 3V8M21.5 16v2.5a3 3 0 0 1-3 3H16M8 21.5H5.5a3 3 0 0 1-3-3V16'/><rect x='6.5' y='8.5' width='11' height='8' rx='1.8'/><circle cx='12' cy='12.5' r='2.2'/><path d='M10 8.5l.8-1.6h2.4l.8 1.6'/></svg>"); }
+.i-mic { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><rect x='8.8' y='2.5' width='6.4' height='12' rx='3.2'/><path d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M9 21.5h6'/></svg>"); }
+.i-list { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><rect x='2.5' y='4' width='19' height='16' rx='3'/><path d='M10.5 9h7M10.5 12h7M10.5 15h7'/><circle cx='7' cy='9' r='.6' fill='black'/><circle cx='7' cy='12' r='.6' fill='black'/><circle cx='7' cy='15' r='.6' fill='black'/></svg>"); }
+.i-updown { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/></svg>"); }
+.i-pin { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 2.5h7M10 2.5v6.5l-3.5 4.5h11L14 9V2.5M12 13.5v8'/></svg>"); }
+.i-compose { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M11 3.5H6a2.5 2.5 0 0 0-2.5 2.5v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5v-5'/><path d='M17.5 3l3.5 3.5-8.5 8.5-4.5 1 1-4.5z'/></svg>"); }
+.i-doc { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><rect x='8' y='7' width='12.5' height='14.5' rx='2.2'/><path d='M16 7V5a2.2 2.2 0 0 0-2.2-2.2H5.7A2.2 2.2 0 0 0 3.5 5v11a2.2 2.2 0 0 0 2.2 2.2H8'/></svg>"); }
+.i-xfill { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8' stroke='black' stroke-width='2.2' stroke-linecap='round'/></mask><circle cx='12' cy='12' r='10' mask='url(%23m)'/></svg>"); }
+.i-save { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 8.5H6.5A2.5 2.5 0 0 0 4 11v8a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19v-8a2.5 2.5 0 0 0-2.5-2.5H16M12 2.5v12M8.5 11l3.5 3.5 3.5-3.5'/></svg>"); }
+.i-stopfill { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><rect x='8.5' y='8.5' width='7' height='7' rx='1.2' fill='black'/></mask><circle cx='12' cy='12' r='10' mask='url(%23m)'/></svg>"); }
+.i-play { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 4.8v14.4c0 .9 1 1.4 1.7.9l11-7.2c.7-.4.7-1.4 0-1.8l-11-7.2C8 3.4 7 3.9 7 4.8z'/></svg>"); }
+.i-pause { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5.5' y='4' width='4.5' height='16' rx='1.2'/><rect x='14' y='4' width='4.5' height='16' rx='1.2'/></svg>"); }
+.i-stop { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='5' width='14' height='14' rx='2.5'/></svg>"); }
+.i-playcircle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M10 7.8v8.4l6.6-4.2z' fill='black'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-record { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><circle cx='12' cy='12' r='6.6' fill='none' stroke='black' stroke-width='1.6'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-checkcircle { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M7.3 12.4l3.2 3.2 6.2-6.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></mask><circle cx='12' cy='12' r='10.5' mask='url(%23m)'/></svg>"); }
+.i-back { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M15 4.5L7.5 12l7.5 7.5'/></svg>"); }
+.i-pencil { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3.5l4.5 4.5L8.5 20 3.5 21l1-5z'/></svg>"); }
+.i-bubble { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 3.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11l-5 4v-4H4.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z'/><path d='M7 8.5h10M7 12.5h6.5'/></svg>"); }
+.i-trash { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6h17M9 6V3.5h6V6M5.5 6l1 15h11l1-15M10 10v7M14 10v7'/></svg>"); }
+.i-motion { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v15.5l3.6-3.4 2.6 6 2.4-1-2.6-5.9H20z'/><path d='M2 8h4M3 12h3M2 16h4' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>"); }
+.i-wifi { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'><path d='M2.5 9a14 14 0 0 1 19 0M5.8 12.6a9 9 0 0 1 12.4 0M9.2 16.1a4 4 0 0 1 5.6 0'/><circle cx='12' cy='19.5' r='1.2' fill='black' stroke='none'/></svg>"); }
+.i-battery { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'><rect x='1.5' y='6.5' width='22' height='11' rx='3' fill='none' stroke='black' stroke-width='1.4'/><rect x='3.5' y='8.5' width='15' height='7' rx='1.5'/><path d='M25.5 10v4' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>"); }
+
+/* Mini progress spinner (ProgressView, mini). */
+.wg-spinner { position: relative; width: 11px; height: 11px; flex: none; }
+.wg-spinner i {
+  position: absolute;
+  left: 4.75px; top: 0;
+  width: 1.5px; height: 3.4px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  transform-origin: 0.75px 5.5px;
+}
+
+/* Chat card. */
+.wg-transcript { padding: 10px; overflow: hidden; }
+.wg-turn-head { display: flex; align-items: flex-start; gap: 6px; }
+.wg-prompt { font-size: 11px; font-weight: 600; color: rgba(0, 0, 0, 0.5); line-height: 14px; }
+.wg-turn > * + * { margin-top: 4px; }
+.wg-md { font-size: 12.5px; line-height: 16.5px; }
+.wg-md p { margin: 0; }
+.wg-md p + *, .wg-md ul + * { margin-top: 6px; }
+.wg-md ul { list-style: none; margin: 0; padding: 0; }
+.wg-md li { display: flex; gap: 5px; }
+.wg-md li + li { margin-top: 3px; }
+.wg-md li::before { content: "•"; min-width: 12px; text-align: right; color: rgba(0, 0, 0, 0.5); }
+.wg-md b { font-weight: 600; }
+.wg-copy-row { display: flex; justify-content: flex-end; }
+.wg-copy { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500; color: rgba(0, 0, 0, 0.5); }
+.wg-copy .wg-i { width: 10px; height: 10px; }
+
+.wg-chip { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; }
+.wg-chip .wg-label { font-size: 11px; font-weight: 500; color: rgba(0, 0, 0, 0.5); }
+.wg-thumb {
+  position: relative;
+  width: 36px; height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+.wg-thumb-sm { width: 36px; height: 22px; border-radius: 3px; }
+
+.wg-input { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; }
+.wg-input > .wg-i:first-child { width: 12px; height: 12px; }
+.wg-field { position: relative; flex: 1; min-height: 16px; font-size: 13px; line-height: 16px; }
+.wg-field .wg-ph { display: block; color: rgba(0, 0, 0, 0.26); }
+/* With nothing typed, the caret sits before the placeholder. */
+.wg-field .wg-caret.wg-at-start { position: absolute; left: -1px; top: 0.5px; margin: 0; }
+.wg-field .wg-text { position: relative; }
+.wg-caret { display: inline-block; width: 1px; height: 15px; margin-left: 0.5px; vertical-align: -3px; background: #2F6FEB; }
+
+.wg-meter { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex: none; }
+.wg-meter span { width: 2.5px; border-radius: 2px; background: #FF3B30; }
+
+.wg-autosend { display: flex; align-items: center; gap: 8px; padding: 0 10px 4px; font-size: 11px; }
+.wg-bar { position: relative; width: 60px; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.1); overflow: hidden; flex: none; }
+.wg-bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #2F6FEB; }
+.wg-link { color: #2F6FEB; }
+
+.wg-footer { display: flex; align-items: center; gap: 8px; padding: 0 10px 6px; font-size: 10.5px; color: rgba(0, 0, 0, 0.5); }
+.wg-footer .wg-btn { width: 18px; }
+.wg-footer .wg-btn .wg-i { width: 11px; height: 11px; }
+.wg-model { display: inline-flex; align-items: center; gap: 3px; }
+.wg-model .wg-i { width: 7px; height: 8px; }
+
+/* Workflows card. */
+.wg-wf-head { display: flex; align-items: center; gap: 6px; padding: 9px 10px 7px; }
+.wg-wf-head .wg-title { font-size: 12.5px; font-weight: 600; }
+.wg-record {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 8px;
+  border-radius: 5px;
+  background: #FF3B30;
+  color: #FFFFFF;
+  font-size: 11.5px; font-weight: 600;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), 0 0.5px 1px rgba(0, 0, 0, 0.2);
+}
+.wg-record .wg-i { width: 11px; height: 11px; }
+.wg-wf-list { padding: 4px; }
+.wg-wf-row { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px; border-radius: 7px; }
+.wg-wf-row + .wg-wf-row { margin-top: 1px; }
+.wg-wf-row.wg-hover { background: rgba(0, 0, 0, 0.06); }
+.wg-wf-row .wg-name { font-size: 12px; font-weight: 500; }
+.wg-wf-row .wg-sum { font-size: 10.5px; color: rgba(0, 0, 0, 0.5); margin-top: 1px; }
+.wg-wf-row .wg-tools { display: none; gap: 8px; }
+.wg-wf-row.wg-hover .wg-tools { display: inline-flex; }
+.wg-wf-row .wg-run { color: rgba(0, 0, 0, 0.85); }
+.wg-wf-foot { display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 10.5px; }
+.wg-stepper { display: inline-flex; flex-direction: column; width: 11px; height: 15px; border-radius: 3px; background: #FFFFFF; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 0.5px 1px rgba(0, 0, 0, 0.15); }
+.wg-stepper .wg-i { width: 11px; height: 7.5px; color: rgba(0, 0, 0, 0.6); }
+
+/* The bar shown while a workflow runs. */
+.wg-control { width: 304px; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 9px 0 12px; transform-origin: 50% 100%; }
+.wg-control > .wg-i { width: 18px; height: 18px; }
+.wg-control .wg-title { font-size: 12px; font-weight: 600; }
+.wg-control .wg-detail { font-size: 10.5px; color: rgba(0, 0, 0, 0.5); font-variant-numeric: tabular-nums; margin-top: 1px; }
+.wg-cbtn { width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 0, 0, 0.08); display: inline-flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.85); flex: none; }
+.wg-cbtn .wg-i { width: 10px; height: 10px; }
+
+/* Captions under the screen. */
+.wg-caption {
+  position: absolute;
+  left: 120px; right: 120px;
+  top: 918px;
+  text-align: center;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #F3EFE6;
+}
+.wg-caption p { position: absolute; left: 0; right: 0; top: 0; margin: 0; }
+
+.wg-film [hidden] { display: none !important; }
+
+/* A spreadsheet window for the second film. */
+.wg-sheet { position: absolute; left: 0; top: 28px; right: 0; bottom: 0; font-size: 12px; }
+.wg-sheet .wg-cell {
+  position: absolute;
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-right: 0.5px solid #E3E3E3;
+  border-bottom: 0.5px solid #E3E3E3;
+  white-space: nowrap;
+}
+.wg-sheet .wg-num { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.wg-sheet .wg-colhead, .wg-sheet .wg-rowhead { background: #F4F4F4; color: rgba(0, 0, 0, 0.45); font-size: 11px; justify-content: center; }
+.wg-sheet .wg-colhead { height: 20px; }
+.wg-sheet .wg-label { font-weight: 600; }
+.wg-sel { position: absolute; border: 2px solid #2F6FEB; border-radius: 1px; pointer-events: none; }
