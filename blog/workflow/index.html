@@ -11,7 +11,7 @@
   gtag('js', new Date());
 </script>
 <title>Record a workflow and play it back · Wiggle blog</title>
-<meta name="description" content="Workflow records clicks, typing, and shortcuts, then replays them 1 to 99 times. The file stays on your Mac.">
+<meta name="description" content="Record a workflow on a Mac in Wiggle: save mouse clicks, typing, and shortcuts, then play those steps back 1 to 99 times. It is not a conditional macro tool.">
 <link rel="canonical" href="https://wigglemac.com/blog/workflow/">
 <meta property="og:image" content="https://wigglemac.com/assets/blog/workflow.jpg">
 <meta property="og:image:width" content="1200">
@@ -33,9 +33,9 @@
     {
       "@type": "BlogPosting",
       "headline": "Record a workflow and play it back",
-      "description": "Workflow records clicks, typing, and shortcuts, then replays them 1 to 99 times. The file stays on your Mac.",
+      "description": "Record a workflow on a Mac in Wiggle: save mouse clicks, typing, and shortcuts, then play those steps back 1 to 99 times. It is not a conditional macro tool.",
       "datePublished": "2026-11-02",
-      "dateModified": "2026-11-02",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Person",
         "name": "Noaman Khalil"
@@ -101,7 +101,7 @@
           <li><a href="/blog/topic/asking/">Asking</a></li>
         </ol></nav>
   <h1>Record a workflow and play it back</h1>
-  <p class="byline">By Noaman Khalil, maker of Wiggle · <time datetime="2026-11-02">November 2, 2026</time> · 2 min read</p>
+  <p class="byline">By Noaman Khalil, maker of Wiggle · <time datetime="2026-11-02">November 2, 2026</time> · Updated <time datetime="2026-12-21">December 21, 2026</time> · 4 min read</p>
   <div class="share" data-share data-url="https://wigglemac.com/blog/workflow/" data-title="Record a workflow and play it back">
   <span class="share-label">Share</span>
   <a class="share-btn" href="https://x.com/intent/post?text=Record%20a%20workflow%20and%20play%20it%20back&amp;url=https%3A//wigglemac.com/blog/workflow/" target="_blank" rel="noopener" aria-label="Share on X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/></svg></a>
@@ -111,32 +111,40 @@
   <span class="share-done" data-share-done role="status"></span>
 </div>
   <a class="pref-src" href="https://www.google.com/preferences/source?q=wigglemac.com" target="_blank" rel="noopener">Add Wiggle as a preferred source on Google<span class="vh"> (opens in a new tab)</span></a>
-  <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>Choose Workflow, press Record, and Wiggle saves the clicks, typing, and shortcuts you make. Play that workflow back 1 to 99 times. The file stays on your Mac.</p></aside>
+  <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>Record a workflow on a Mac in Wiggle, then play those steps back. Choose Workflow, press Record, and do the mouse clicks, typing, and shortcuts once. Play the saved workflow 1 to 99 times. It hits the same spots. Wiggle replays recorded steps. It is not a full macro tool for conditional logic.</p></aside>
   <details class="toc-inline" open><summary>On this page</summary><ol><li><a href="#key-points">Key points</a></li><li><a href="#picking-workflow">Picking Workflow</a></li><li><a href="#record">Record it once</a></li><li><a href="#play">Play it back</a></li><li><a href="#stored">Where it is stored</a></li><li><a href="#limits">What it will not do</a></li><li><a href="#questions">Questions</a></li></ol></details>
   <div class="prose">
+    <p>Wiggle lets you record a workflow of steps and play it back. Shake the pointer to open it, choose Workflow or press W, then press Record and do the work once. When you press play, Wiggle runs those same clicks, typing, and shortcuts again.</p>
+    <p>To record mouse clicks on a Mac, do them once while Record is on, then play the workflow back. The same recording can cover a short run when you need to automate repetitive clicks on a Mac. Recording is enough for that. The replay stays on the spots you used.</p>
     <h2 id="key-points">Key points</h2>
 <ul>
 <li>Workflow is the fourth choice. The key is W.</li>
 <li>It records clicks, double-clicks, right-clicks, drags, scrolling, typing, and shortcuts.</li>
 <li>Play a saved workflow 1 to 99 times, at the speed you recorded.</li>
-<li>The file stays on your Mac and is never sent anywhere.</li>
-<li>It replays fixed spots. It does not use AI, and it does not adapt.</li>
+<li>The workflow file stays on your Mac, in ~/Library/Application Support/Wiggle/workflows.json, and is never sent.</li>
+<li>It replays fixed spots. It does not use AI, read the screen, or adapt.</li>
+<li>Playback follows the recorded steps. Keyboard Maestro is the better fit for conditional macros.</li>
 </ul>
 <h2 id="picking-workflow">Picking Workflow</h2>
-<p>Shake the pointer to open Wiggle, then choose Workflow, or press W. Chat, Screenshot, and Voice are still there. Workflow is the one that records what you do and plays it back. The other three are in <a href="/blog/chat-screenshot-or-voice/">Chat, screenshot, or voice</a>.</p>
+<p>Shake the pointer to open Wiggle, then choose Workflow, or press W. Chat, Screenshot, and Voice are still there. Workflow is the mode that records what you do and plays it back. The other three are in <a href="/blog/chat-screenshot-or-voice/">Chat, screenshot, or voice</a>.</p>
 <h2 id="record">Record it once</h2>
-<p>Press Record and the ring around the pointer turns red. Wiggle records clicks, double-clicks, right-clicks, drags, scrolling, typing, and keyboard shortcuts in any app. A small bar shows how many steps are recorded.</p>
-<p>Esc pauses and resumes. Nothing you do while paused is recorded, and that Esc is not recorded or passed on to the app. Wiggle again, press stop on the bar, or use the menu bar to stop. Then name the workflow, remove any stray steps, and save. Typed text shows as one step, such as Type “hello”.</p>
+<p>Press Record. The ring around the pointer turns red. From there Wiggle records clicks, double-clicks, right-clicks, drags, scrolling, typing, and keyboard shortcuts in any app. A small bar shows how many steps are in the recording.</p>
+<p>Esc pauses and resumes. Nothing you do while paused is recorded, and that Esc is not saved as a step or passed on to the app. Stop by wiggling again, pressing stop on the bar, or using the menu bar. Then name the workflow, remove any stray steps, and save. Typed text shows as one step, like Type “hello”.</p>
 <p>macOS withholds keystrokes typed into password fields, so passwords are never recorded. Esc cannot be recorded as a step.</p>
 <h2 id="play">Play it back</h2>
-<p>Press play next to a saved workflow and run it 1 to 99 times in a row. It replays the same spots, at the speed you recorded. A small bar shows progress, such as “Step 3 of 14 · run 2 of 5”, and places itself away from the spots the workflow clicks.</p>
-<p>Esc pauses between steps, and Esc again resumes. A wiggle, or the stop button, stops the run. A run also stops if a display is connected or disconnected, or the Mac goes to sleep. Rename a workflow with the pencil button or by double-clicking the name, or delete it.</p>
+<p>Press play next to a saved workflow. You can run it 1 to 99 times in a row. It goes back to the same spots, at the speed you recorded. A small bar shows progress, like “Step 3 of 14 · run 2 of 5”, and it sits away from the spots the workflow clicks.</p>
+<p>Esc pauses between steps. Esc again resumes. A wiggle, or the stop button, stops the run. A run also stops if a display is connected or disconnected, or if the Mac goes to sleep. Rename a workflow with the pencil button or by double-clicking the name. You can delete it too.</p>
 <h2 id="stored">Where it is stored</h2>
-<p>A workflow stays on your Mac, in ~/Library/Application Support/Wiggle/workflows.json, and is never sent anywhere. Workflow needs Accessibility. macOS asks for it the first time you record or run a workflow.</p>
+<p>The workflow file stays on your Mac, in ~/Library/Application Support/Wiggle/workflows.json, and is never sent. Workflow needs Accessibility. macOS asks for that permission the first time you record or run a workflow.</p>
 <h2 id="limits">What it will not do</h2>
-<p>A workflow replays fixed screen positions, so windows need to be where they were when you recorded. It does not use AI, read the screen, or adapt to changes. It does not record audio.</p>
-<p>To record clicks without writing a macro, see <a href="/blog/automate-repetitive-clicks-mac/">How do I automate repetitive clicks on a Mac without coding?</a> Keyboard Maestro is far more capable when you need conditions. <a href="/compare/keyboard-maestro/">Wiggle and Keyboard Maestro</a>.</p>
+<p>A workflow aims at fixed screen positions. Windows need to be where they were when you recorded. If a window moved, put it back, then press play. The spots themselves are covered in <a href="/blog/same-spots/">A workflow replays the same spots</a>.</p>
+<p>Wiggle replays the steps you recorded. It is not a full macro tool for conditional logic. A run does not wait on a condition, pick a different path, or change because the screen looks different. It does not record audio.</p>
+<p>Recording clicks and playing them back is also covered in <a href="/blog/automate-repetitive-clicks-mac/">Mac Macro Recorder: Record Clicks and Play Them Back</a>. Keyboard Maestro is more capable when you need complex or conditional macros. The comparison is <a href="/compare/keyboard-maestro/">Wiggle and Keyboard Maestro</a>.</p>
+<p>Wiggle is in early access for Mac. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> if you want to try it. There is no Wiggle account, the app has no analytics, and this site has no checkout.</p>
 <h2 id="questions">Questions</h2>
+<p><strong>How do I record mouse clicks on a Mac?</strong> Open Wiggle, choose Workflow, press Record, and click through the steps. Stop, save the workflow, then press play.</p>
+<p><strong>Can I automate repetitive clicks on a Mac with this?</strong> Yes, when the clicks land on the same spots each time. Play the saved workflow 1 to 99 times. If a window moved, put it back first.</p>
+<p><strong>Can a workflow use conditions?</strong> No. Wiggle records a workflow and plays the same steps back. Keyboard Maestro is more capable when you need complex or conditional macros. See <a href="/compare/keyboard-maestro/">Wiggle and Keyboard Maestro</a>.</p>
 <p><strong>What if a workflow goes wrong?</strong> Esc pauses between steps. Esc again resumes. A wiggle, or the stop button, stops the run.</p>
 <p><strong>Does this website record my pointer?</strong> No. The preview and the films do not record, replay, or move your pointer.</p>
     <aside class="mid-cta"><p><b>Wiggle is in early access for Mac.</b> Shake to open it at the cursor. Write if you want to try it.</p><a class="btn" href="mailto:hello@jabble.si?subject=Wiggle%20early%20access">Get early access</a></aside>
