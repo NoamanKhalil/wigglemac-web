@@ -18,7 +18,7 @@ By Noaman Khalil · November 29, 2026
 
 The pointer is already on the thing you do not understand. Move it back and forth five times, quickly, in under a second. Slow moves and drags are ignored. Wiggle appears at that spot, and you are still looking at the same place on screen.
 
-How to open Wiggle by shaking the mouse is the full gesture. If the pointer grows, that is macOS, which is a different switch: Why does my Mac cursor get bigger when I shake it?
+How to open Wiggle by shaking the mouse is the full gesture. If the pointer grows, that is macOS, which is a different switch: Why Does My Mouse Get Big When I Shake It on a Mac?
 
 ## Three ways to ask
 
