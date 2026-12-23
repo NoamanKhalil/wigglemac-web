@@ -21,7 +21,7 @@ Wiggle wants five quick strokes in under a second. The assistant appears at the 
 
 The macOS gesture is named Shake mouse pointer to locate, and it enlarges the pointer. That gesture does not open Wiggle.
 
-A fast shake can do both. The bigger pointer is macOS, and a rainbow arrow means Wiggle opened. Why the Mac cursor gets bigger when you shake it has its own page. That page is Why does my Mac cursor get bigger when I shake it? (/blog/cursor-gets-bigger-when-you-shake-it/)
+A fast shake can do both. The bigger pointer is macOS, and a rainbow arrow means Wiggle opened. Why the Mac cursor gets bigger when you shake it has its own page. That page is Why Does My Mouse Get Big When I Shake It on a Mac? (/blog/cursor-gets-bigger-when-you-shake-it/)
 
 ## Why it ignores ordinary movement
 
