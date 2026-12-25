@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "wiggle-site",
+  "serverInfo": {
+    "name": "wiggle-site",
+    "title": "Wiggle site",
+    "version": "1.0.0"
+  },
+  "description": "Read-only MCP server for public facts about Wiggle on wigglemac.com.",
+  "documentationUrl": "https://wigglemac.com/llms.txt",
+  "websiteUrl": "https://wigglemac.com/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp/"
+  },
+  "url": "https://wigglemac.com/mcp/",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Read-only tools for public Wiggle site facts. POST JSON-RPC to /mcp/ with initialize, tools/list, and tools/call.",
+  "tools": [
+    {
+      "name": "get_wiggle_overview",
+      "description": "Return public facts about Wiggle, the early-access Mac assistant on wigglemac.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_wiggle_contact",
+      "description": "Return the public contact details published on wigglemac.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_wiggle_pages",
+      "description": "List the main public pages on wigglemac.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

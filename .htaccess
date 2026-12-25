@@ -12,3 +12,45 @@ RewriteRule ^(.*)$ https://wigglemac.com/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Clean URLs for About and Contact.
+RewriteRule ^about/?$ about.html [L]
+RewriteRule ^contact/?$ contact.html [L]
+
+# Homepage Markdown when an agent asks for it. Browsers that send text/html
+# still get the HTML page.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteRule ^$ index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteRule ^index\.html$ index.md [L]
+
+# Read-only MCP JSON-RPC endpoint.
+RewriteRule ^mcp/?$ mcp/index.php [L]
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset UTF-8 .md
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header merge Vary Accept
+  </Files>
+
+  <Files "server-card.json">
+    Header set Content-Type "application/json"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+  </Files>
+
+  # Homepage HTML and Markdown both advertise the agent files.
+  SetEnvIf Request_URI "^/$" wiggle_home
+  SetEnvIf Request_URI "^/index\.(html|md)$" wiggle_home
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\"" env=wiggle_home
+  Header merge Vary Accept env=wiggle_home
+</IfModule>
