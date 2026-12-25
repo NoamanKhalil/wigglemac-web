@@ -41,4 +41,6 @@ Prices checked 2026-11-29. Each page names where the other product is the better
 - [Wiggle and Keyboard Maestro](https://wigglemac.com/compare/keyboard-maestro/)
 
 ## Optional
+- [About](https://wigglemac.com/about): who makes Wiggle
+- [Contact](https://wigglemac.com/contact): email hello@jabble.si
 - [Privacy](https://wigglemac.com/privacy.html) · [Terms](https://wigglemac.com/terms.html) · [License](https://wigglemac.com/license.html) · [Refunds](https://wigglemac.com/refunds.html) · [Your data](https://wigglemac.com/your-data.html)

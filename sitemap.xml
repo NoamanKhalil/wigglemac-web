@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wigglemac.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://wigglemac.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wigglemac.com/about</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wigglemac.com/contact</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://wigglemac.com/blog/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://wigglemac.com/blog/ai-assistants-for-mac/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://wigglemac.com/blog/voice-ai-assistant-for-mac/</loc><lastmod>2026-12-04</lastmod></url>
