@@ -112,6 +112,12 @@ NEW_POSTS = [
         "lines": ["Record the clicks", "once."],
         "icon": "click",
     },
+    {
+        "slug": "cursor-disappeared-mac",
+        "category": "Getting started",
+        "lines": ["Shake to", "find it."],
+        "icon": "cursor",
+    },
 ]
 
 COMPARE_CARDS = [
