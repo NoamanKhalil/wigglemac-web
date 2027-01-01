@@ -118,6 +118,12 @@ NEW_POSTS = [
         "lines": ["Shake to", "find it."],
         "icon": "cursor",
     },
+    {
+        "slug": "how-to-install-ollama-on-mac",
+        "category": "Models",
+        "lines": ["Install Ollama", "on a Mac."],
+        "icon": "chip",
+    },
 ]
 
 COMPARE_CARDS = [
