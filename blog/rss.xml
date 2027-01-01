@@ -5,6 +5,13 @@
 <link>https://wigglemac.com/blog/</link>
 <description>Guides for Wiggle, the early-access Mac assistant that appears when you shake the mouse.</description>
 <item>
+<title>How to Install Ollama on a Mac</title>
+<link>https://wigglemac.com/blog/how-to-install-ollama-on-mac/</link>
+<guid>https://wigglemac.com/blog/how-to-install-ollama-on-mac/</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>Download the Ollama Mac app from ollama.com, or install with Homebrew. Then pull a model in Terminal and check that Ollama is running.</description>
+</item>
+<item>
 <title>Cursor Disappeared on Mac? How to Find a Lost Mouse Pointer</title>
 <link>https://wigglemac.com/blog/cursor-disappeared-mac/</link>
 <guid>https://wigglemac.com/blog/cursor-disappeared-mac/</guid>
